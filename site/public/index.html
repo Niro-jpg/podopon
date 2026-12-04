@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-juice-sound="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoDoPon — Play together</title>
+  <meta name="description" content="PoDoPon is a collection of free browser games to play together with friends. No install, just share a link.">
+  <meta name="theme-color" content="#1b1438">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/vendor/fonts/press-start-2p-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/pixelify-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/site.js"></script>
+  <link rel="stylesheet" href="/juice.css">
+  <script src="/juice.js"></script>
+</head>
+<body>
+  <a class="skip" href="#games" data-i18n="skip">Skip to games</a>
+
+  <!-- Barra in alto -->
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="/" aria-label="PoDoPon">
+        <img class="brand-candy" src="/assets/candy.svg" alt="" width="48" height="36">
+        <span class="wordmark"><span class="w-do">PoDo</span><span class="w-bon">Pon</span></span>
+      </a>
+      <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker" data-i18n="hero.kicker">Free browser games</p>
+        <h1 id="hero-title"><span class="t1" data-i18n="hero.t1">Pick a game.</span> <span class="t2" data-i18n="hero.t2">Call your friends.</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub">Tiny games that run right in your browser. No install, no sign-up: share a link and play together.</p>
+        <a id="play-now" class="btn btn-primary btn-big" href="#games" data-i18n="hero.play">PLAY NOW</a>
+        <p class="status blink"><span class="dot" aria-hidden="true"></span><span id="hero-status">&nbsp;</span></p>
+      </div>
+      <div class="hero-stage" id="hero-stage">
+        <canvas id="hero-canvas" width="180" height="135" role="img" aria-label="A 3D pixel candy floating over an island" data-i18n-aria="hero.canvas"></canvas>
+        <img class="spark s1" src="/assets/icon-spark.svg" alt="" aria-hidden="true">
+        <img class="spark s2" src="/assets/icon-spark.svg" alt="" aria-hidden="true">
+        <img class="spark s3" src="/assets/icon-spark.svg" alt="" aria-hidden="true">
+        <img class="spark s4" src="/assets/icon-spark.svg" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <!-- Giochi -->
+    <section class="games wrap" id="games" aria-labelledby="games-title">
+      <h2 id="games-title" class="section-title" data-i18n="games.title">CHOOSE YOUR GAME</h2>
+
+      <div id="continue" class="continue" hidden></div>
+
+      <div class="toolbar">
+        <div id="chips" class="chips" role="group" data-i18n-aria="games.filters" aria-label="Filters"></div>
+        <label class="search">
+          <span class="sr-only" data-i18n="games.searchLabel">Search games</span>
+          <input id="search" type="search" autocomplete="off" maxlength="40" placeholder="Search games..." data-i18n-placeholder="games.search">
+        </label>
+      </div>
+
+      <div id="grid-state" aria-live="polite"></div>
+      <ul id="grid" class="grid" role="list"></ul>
+    </section>
+
+    <!-- Come funziona -->
+    <section class="how wrap" data-juice="reveal" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title" data-i18n="how.title">HOW IT WORKS</h2>
+      <ol class="steps" role="list">
+        <li class="step" style="--c:#ff6b9a">
+          <span class="step-n">1</span>
+          <img src="/assets/icon-question.svg" alt="" width="64" height="64">
+          <h3 data-i18n="how.s1.t">Pick a game</h3>
+          <p data-i18n="how.s1.d">Choose one from the list. New games arrive all the time.</p>
+        </li>
+        <li class="step" style="--c:#5ad1ff">
+          <span class="step-n">2</span>
+          <img src="/assets/icon-players.svg" alt="" width="72" height="48">
+          <h3 data-i18n="how.s2.t">Share the link</h3>
+          <p data-i18n="how.s2.d">Copy the room link and send it to your friends.</p>
+        </li>
+        <li class="step" style="--c:#63e6a5">
+          <span class="step-n">3</span>
+          <img src="/assets/icon-star.svg" alt="" width="56" height="56">
+          <h3 data-i18n="how.s3.t">Play together</h3>
+          <p data-i18n="how.s3.d">Everyone joins from their own device. Let the fun begin!</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Pubblicità -->
+    <section class="ad wrap" aria-label="Advertising" data-i18n-aria="ad.region">
+      <div id="ad-slot" class="ad-slot"></div>
+    </section>
+  </main>
+
+  <footer class="footer" data-juice="reveal">
+    <div class="wrap footer-in">
+      <p class="copy">&copy; PoDoPon <span id="year"></span></p>
+      <p class="made"><span data-i18n="footer.made">Made with</span> <img src="/assets/icon-heart.svg" alt="♥" width="24" height="16"> <span data-i18n="footer.pixels">and pixels</span></p>
+      <p class="credits" data-i18n="footer.credits">Fonts: Press Start 2P &amp; Pixelify Sans (OFL) · 3D: three.js (MIT)</p>
+    </div>
+  </footer>
+
+  <!-- Finestra dettaglio gioco -->
+  <dialog id="detail" class="win" aria-labelledby="detail-title"></dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "_doc": "Carte Evento (regole v3): si gira una carta quando un corridore si ferma su una casella Evento (Stadio, UniPollo Arena). Effetto immediato, mai duraturo. effect.type dal vocabolario chiuso di RULES.md par. 12. Chi e' al riparo (Portico) ignora gli effetti che mandano indietro, scambiano o fermano. Il mazzo si rimescola quando finisce.",
+  "events": [
+    {
+      "id": "nebbia",
+      "name": { "it": "Nebbia in Tangenziale", "en": "Fog on the Ring Road" },
+      "text": { "it": "Chi è in testa si perde nella nebbia: torna indietro di 3.", "en": "The leader gets lost in the fog: back 3." },
+      "effect": { "type": "leaderBack", "params": { "steps": 3 } }
+    },
+    {
+      "id": "sciopero",
+      "name": { "it": "Sciopero dei Bus", "en": "Bus Strike" },
+      "text": { "it": "Niente bus? Si va in bici: chi è ultimo avanza di 4.", "en": "No buses? Bike it: whoever is last moves 4 forward." },
+      "effect": { "type": "lastForward", "params": { "steps": 4 } }
+    },
+    {
+      "id": "concerto",
+      "name": { "it": "Concerto in Piazza", "en": "Concert in the Square" },
+      "text": { "it": "Tutti ballano: ogni corridore avanza di 1.", "en": "Everyone dances: every racer moves 1 forward." },
+      "effect": { "type": "allForward", "params": { "steps": 1 } }
+    },
+    {
+      "id": "temporale",
+      "name": { "it": "Temporale d'Agosto", "en": "August Thunderstorm" },
+      "text": { "it": "Chi non è sotto un Portico scappa indietro di 1.", "en": "Anyone not under a Portico runs back 1." },
+      "effect": { "type": "allBack", "params": { "steps": 1 } }
+    },
+    {
+      "id": "navetta",
+      "name": { "it": "Navetta Gratis", "en": "Free Shuttle" },
+      "text": { "it": "Chi è nella metà indietro della classifica avanza di 2.", "en": "Racers in the back half of the standings move 2 forward." },
+      "effect": { "type": "backHalfForward", "params": { "steps": 2 } }
+    },
+    {
+      "id": "derby",
+      "name": { "it": "Derby!", "en": "Derby!" },
+      "text": { "it": "Il tifo ti spinge: chi ha girato la carta avanza di 3.", "en": "The crowd carries you: whoever flipped this card moves 3 forward." },
+      "effect": { "type": "drawerForward", "params": { "steps": 3 } }
+    },
+    {
+      "id": "tram",
+      "name": { "it": "Il Tram È Arrivato (Forse)", "en": "The Tram Has Arrived (Maybe)" },
+      "text": { "it": "Chi è fermo a un Cantiere è libero e avanza di 2.", "en": "Anyone stuck at a Building Site is freed and moves 2 forward." },
+      "effect": { "type": "freeSites", "params": { "steps": 2 } }
+    },
+    {
+      "id": "reperto",
+      "name": { "it": "Ritrovamento Archeologico", "en": "Archaeological Find" },
+      "text": { "it": "Chi è in testa si ferma a guardare il reperto: salta il prossimo turno.", "en": "The leader stops to stare at the find: skips their next turn." },
+      "effect": { "type": "leaderSkip", "params": {} }
+    },
+    {
+      "id": "volata",
+      "name": { "it": "Volata", "en": "Final Sprint" },
+      "text": { "it": "Il primo e il secondo in classifica si scambiano di posto.", "en": "First and second place swap positions." },
+      "effect": { "type": "swapTop2", "params": {} }
+    },
+    {
+      "id": "ola",
+      "name": { "it": "Ola dello Stadio", "en": "Stadium Wave" },
+      "text": { "it": "Tutti tirano un dado: chi fa 5 o 6 avanza di 2.", "en": "Everyone rolls a die: on a 5 or 6, move 2 forward." },
+      "effect": { "type": "olaRoll", "params": { "faces": [5, 6], "steps": 2 } }
+    }
+  ]
+}

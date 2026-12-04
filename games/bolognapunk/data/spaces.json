@@ -1,0 +1,281 @@
+{
+  "_doc": "Tipi di casella (regole v3, 'La Corsa'). Ogni casella di track.json ha un campo kind che punta a un id di questo file. effect.type e' il vocabolario chiuso dei tipi di effetto di casella (RULES.md, par. 6 e 12): ogni tipo ha un solo gestore nel motore. icon: parola chiave per l'artista (inglese).",
+  "kinds": [
+    {
+      "id": "start",
+      "name": {
+        "it": "Partenza",
+        "en": "Start"
+      },
+      "text": {
+        "it": "Si parte tutti dalla Stazione, sulla stessa casella.",
+        "en": "Everyone starts together at the Station."
+      },
+      "icon": "train station clock",
+      "effect": {
+        "type": "none",
+        "params": {}
+      }
+    },
+    {
+      "id": "normal",
+      "name": {
+        "it": "Casella",
+        "en": "Space"
+      },
+      "text": {
+        "it": "Niente di speciale: goditi i portici.",
+        "en": "Nothing special: enjoy the porticoes."
+      },
+      "icon": "cobblestones",
+      "effect": {
+        "type": "none",
+        "params": {}
+      }
+    },
+    {
+      "id": "finish",
+      "name": {
+        "it": "Arrivo",
+        "en": "Finish"
+      },
+      "text": {
+        "it": "Il primo che arriva vince la gara. Non serve il numero esatto.",
+        "en": "First to arrive wins the race. No exact roll needed."
+      },
+      "icon": "sanctuary on hilltop",
+      "effect": {
+        "type": "finish",
+        "params": {}
+      }
+    },
+    {
+      "id": "cantiere",
+      "name": {
+        "it": "Cantiere del Tram",
+        "en": "Tram Building Site"
+      },
+      "text": {
+        "it": "Lavori in corso: resti fermo e salti il prossimo turno.",
+        "en": "Works in progress: you're stuck and skip your next turn."
+      },
+      "icon": "striped barrier and digger",
+      "effect": {
+        "type": "skipNext",
+        "params": {}
+      }
+    },
+    {
+      "id": "binari",
+      "name": {
+        "it": "Binari del Tram",
+        "en": "Tram Tracks"
+      },
+      "text": {
+        "it": "Il tram passa davvero! Scivoli avanti fino alla fermata indicata dalla freccia.",
+        "en": "The tram actually runs! Slide forward to the stop the arrow points to."
+      },
+      "icon": "tram rails with arrow",
+      "effect": {
+        "type": "slideTo",
+        "params": {
+          "field": "to"
+        }
+      }
+    },
+    {
+      "id": "portico",
+      "name": {
+        "it": "Portico",
+        "en": "Portico"
+      },
+      "text": {
+        "it": "Al riparo: qui nessun potere o Evento ti può mandare indietro, scambiare o fermare.",
+        "en": "Sheltered: here no power or Event can send you back, swap you or stop you."
+      },
+      "icon": "arches",
+      "effect": {
+        "type": "shelter",
+        "params": {}
+      }
+    },
+    {
+      "id": "osteria",
+      "name": {
+        "it": "Osteria",
+        "en": "Tavern"
+      },
+      "text": {
+        "it": "Ti siedi a mangiare: per ripartire ti serve un 4 o più, o che arrivi qualcuno.",
+        "en": "You sit down to eat: to leave you need a 4 or more, or someone else to arrive."
+      },
+      "icon": "wine glass and tortellini",
+      "effect": {
+        "type": "stuck",
+        "params": {
+          "exitMin": 4
+        }
+      }
+    },
+    {
+      "id": "torre",
+      "name": {
+        "it": "Due Torri",
+        "en": "Two Towers"
+      },
+      "text": {
+        "it": "Sali in cima e vedi la scorciatoia: avanti di 3.",
+        "en": "Climb to the top and spot a shortcut: forward 3."
+      },
+      "icon": "leaning tower",
+      "effect": {
+        "type": "move",
+        "params": {
+          "steps": 3
+        }
+      }
+    },
+    {
+      "id": "reno",
+      "name": {
+        "it": "Il Reno",
+        "en": "River Reno"
+      },
+      "text": {
+        "it": "Ti butti nel fiume e la corrente ti porta: avanti di 2.",
+        "en": "You jump in the river and the current carries you: forward 2."
+      },
+      "icon": "river waves",
+      "effect": {
+        "type": "move",
+        "params": {
+          "steps": 2
+        }
+      }
+    },
+    {
+      "id": "scudati",
+      "name": {
+        "it": "Fabbrica Scudati",
+        "en": "Scudati Factory"
+      },
+      "text": {
+        "it": "Collaudi una moto: il tuo prossimo tiro vale +2 (gettone Turbo).",
+        "en": "You test-ride a bike: your next roll gets +2 (Turbo token)."
+      },
+      "icon": "red superbike",
+      "effect": {
+        "type": "turbo",
+        "params": {
+          "bonus": 2
+        }
+      }
+    },
+    {
+      "id": "evento",
+      "name": {
+        "it": "Evento",
+        "en": "Event"
+      },
+      "text": {
+        "it": "Il pubblico impazzisce: si gira una carta Evento e vale subito.",
+        "en": "The crowd goes wild: flip an Event card, it happens right away."
+      },
+      "icon": "stadium crowd megaphone",
+      "effect": {
+        "type": "event",
+        "params": {}
+      }
+    },
+    {
+      "id": "esame",
+      "name": {
+        "it": "Esame",
+        "en": "Exam"
+      },
+      "text": {
+        "it": "Esame a sorpresa: tira un dado, con 4+ avanti di 2, sennò indietro di 2.",
+        "en": "Pop exam: roll a die; on 4+ go forward 2, otherwise back 2."
+      },
+      "icon": "open book and grade",
+      "effect": {
+        "type": "exam",
+        "params": {
+          "min": 4,
+          "pass": 2,
+          "fail": 2
+        }
+      }
+    },
+    {
+      "id": "tdays",
+      "name": {
+        "it": "T-Days",
+        "en": "T-Days"
+      },
+      "text": {
+        "it": "Strada pedonale, niente traffico: tira ancora (max un tiro extra per turno).",
+        "en": "Car-free street, no traffic: roll again (max one extra roll per turn)."
+      },
+      "icon": "pedestrian sign",
+      "effect": {
+        "type": "extraRoll",
+        "params": {}
+      }
+    },
+    {
+      "id": "arco",
+      "name": {
+        "it": "Arco del Meloncello",
+        "en": "Meloncello Arch"
+      },
+      "text": {
+        "it": "Inizia la salita: da qui al Santuario ogni dado vale al massimo 4.",
+        "en": "The climb begins: from here to the Sanctuary every die counts at most 4."
+      },
+      "icon": "big arch over road",
+      "effect": {
+        "type": "climb",
+        "params": {
+          "maxFace": 4
+        }
+      }
+    },
+    {
+      "id": "bus",
+      "name": {
+        "it": "Fermata del Bus",
+        "en": "Bus Stop"
+      },
+      "text": {
+        "it": "Salti sul bus al volo: raggiungi il corridore davanti a te (max 6 caselle).",
+        "en": "You hop on a bus: catch up with the racer ahead of you (max 6 spaces)."
+      },
+      "icon": "city bus",
+      "effect": {
+        "type": "catchUp",
+        "params": {
+          "max": 6
+        }
+      }
+    },
+    {
+      "id": "perso",
+      "name": {
+        "it": "Strada Sbagliata",
+        "en": "Wrong Turn"
+      },
+      "text": {
+        "it": "Ti perdi tra i padiglioni: torna indietro di 3.",
+        "en": "You get lost among the halls: go back 3."
+      },
+      "icon": "question mark signpost",
+      "effect": {
+        "type": "move",
+        "params": {
+          "steps": -3
+        }
+      }
+    }
+  ]
+}

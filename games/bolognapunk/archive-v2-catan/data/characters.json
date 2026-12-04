@@ -1,0 +1,590 @@
+{
+  "_doc": "Personaggi v2. cost: risorse per reclutare. forza: controllo zone e Difesa. fama: PV mentre il personaggio e' sul tabellone. flavour: battuta (solo colore). text: regola. abilities: lista di {effect, params} dal vocabolario chiuso (RULES.md par. 11). affinity: le fazioni elencate pagano 'discount' risorse in meno (si abbuona come il Bando Comunale).",
+  "starter": {
+    "id": "residente",
+    "name": {
+      "it": "Residente DOC",
+      "en": "Local Resident"
+    },
+    "flavour": {
+      "it": "Abita qui da sempre e te lo ricorda a ogni frase.",
+      "en": "Has lived here forever and mentions it in every sentence."
+    },
+    "text": {
+      "it": "Nessuna abilità. Ogni giocatore ne piazza 2 all'inizio.",
+      "en": "No ability. Each player places 2 at the start."
+    },
+    "cost": {},
+    "forza": 1,
+    "fama": 0,
+    "copies": 0,
+    "abilities": []
+  },
+  "characters": [
+    {
+      "id": "fuorisede",
+      "name": {
+        "it": "Fuorisede in Sessione",
+        "en": "Student in Exam Season"
+      },
+      "flavour": {
+        "it": "Tre esami a giugno e un aperitivo stasera: indovina chi vince.",
+        "en": "Three exams in June and an aperitivo tonight: guess which one wins."
+      },
+      "text": {
+        "it": "Quando produce Vinile, ne produce 1 in più.",
+        "en": "When producing Vinyl, produces 1 extra."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "crediti": 1
+      },
+      "forza": 1,
+      "fama": 0,
+      "copies": 4,
+      "affinity": {
+        "factions": [
+          "goliardi"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "prodBonus",
+          "params": {
+            "resource": "vinile",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "umarell",
+      "name": {
+        "it": "L'Umarell",
+        "en": "The Umarell"
+      },
+      "flavour": {
+        "it": "Mani dietro la schiena, sguardo fisso sul cantiere del tram dal 2022.",
+        "en": "Hands behind his back, eyes on the tram works since 2022."
+      },
+      "text": {
+        "it": "Produce anche se nella sua zona c'è il Cantiere del Tram, e in quel caso produce 1 in più.",
+        "en": "Produces even when the Tram Works are in his zone, and then produces 1 extra."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "mattoni": 1
+      },
+      "forza": 1,
+      "fama": 1,
+      "copies": 3,
+      "affinity": {
+        "factions": [
+          "umarell"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "ignoreBlocker",
+          "params": {
+            "bonus": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rider",
+      "name": {
+        "it": "Il Rider Contromano",
+        "en": "The Wrong-Way Rider"
+      },
+      "flavour": {
+        "it": "Consegna in dieci minuti, sotto i portici, contromano, col cubo in testa.",
+        "en": "Delivers in ten minutes, under the porticoes, the wrong way, cube on his back."
+      },
+      "text": {
+        "it": "+1 spostamento gratuito per turno. Quando si sposta può andare in qualsiasi zona.",
+        "en": "+1 free move per turn. When it moves it may go to any zone."
+      },
+      "cost": {
+        "chip": 1,
+        "crediti": 1
+      },
+      "forza": 1,
+      "fama": 0,
+      "copies": 3,
+      "affinity": {
+        "factions": [
+          "ruote"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "extraMove",
+          "params": {
+            "amount": 1
+          }
+        },
+        {
+          "effect": "moveAnywhere",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "punkabbestia",
+      "name": {
+        "it": "Il Punkabbestia col Cane",
+        "en": "The Punk with the Dog"
+      },
+      "flavour": {
+        "it": "Il cane ha più follower di lui. Ed è anche più educato.",
+        "en": "The dog has more followers than he does. And better manners."
+      },
+      "text": {
+        "it": "Arriva con il segnalino Cane: gli avversari non possono reclutare né spostare personaggi nella sua zona. In Piazza la sua Difesa è +2.",
+        "en": "Comes with a Dog token: opponents cannot recruit or move characters into his zone. In the Piazza his Defence is +2."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "vinile": 1
+      },
+      "forza": 1,
+      "fama": 0,
+      "copies": 3,
+      "affinity": {
+        "factions": [
+          "ucs"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "defenseBonus",
+          "params": {
+            "amount": 2
+          }
+        },
+        {
+          "effect": "dogGuard",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "sfoglina",
+      "name": {
+        "it": "La Zdaura",
+        "en": "The Zdaura"
+      },
+      "flavour": {
+        "it": "Guarda la tua sfoglia per un secondo. Il secondo dice: no.",
+        "en": "Looks at your pasta for one second. The second says: no."
+      },
+      "text": {
+        "it": "Quando produce Sfoglia, ne produce 1 in più.",
+        "en": "When producing Pasta, produces 1 extra."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "mattoni": 1,
+        "crediti": 1
+      },
+      "forza": 1,
+      "fama": 1,
+      "copies": 2,
+      "affinity": {
+        "factions": [
+          "mattarello"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "prodBonus",
+          "params": {
+            "resource": "sfoglia",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hacker",
+      "name": {
+        "it": "Il Tecnico del Tecnopolo",
+        "en": "The Tecnopolo Technician"
+      },
+      "flavour": {
+        "it": "Ha riparato il supercalcolatore: era staccata la spina.",
+        "en": "Fixed the supercomputer: it was unplugged."
+      },
+      "text": {
+        "it": "Quando produce Chip, ne produce 1 in più.",
+        "en": "When producing Chips, produces 1 extra."
+      },
+      "cost": {
+        "chip": 2,
+        "vinile": 1
+      },
+      "forza": 2,
+      "fama": 1,
+      "copies": 2,
+      "abilities": [
+        {
+          "effect": "prodBonus",
+          "params": {
+            "resource": "chip",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "dj",
+      "name": {
+        "it": "Il DJ da Centro Sociale",
+        "en": "The Social-Centre DJ"
+      },
+      "flavour": {
+        "it": "Suona solo vinili, solo dopo le due, solo per chi capisce.",
+        "en": "Plays only vinyl, only after 2 a.m., only for those who get it."
+      },
+      "text": {
+        "it": "+1 Fama se si trova in Via del Pratello o in Zona Universitaria.",
+        "en": "+1 Fame while in Pratello Street or the University District."
+      },
+      "cost": {
+        "vinile": 2,
+        "crediti": 1
+      },
+      "forza": 1,
+      "fama": 1,
+      "copies": 2,
+      "affinity": {
+        "factions": [
+          "ucs"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "famaInZones",
+          "params": {
+            "zones": [
+              "pratello",
+              "universita"
+            ],
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "oste",
+      "name": {
+        "it": "L'Oste",
+        "en": "The Innkeeper"
+      },
+      "flavour": {
+        "it": "Il menù è a voce, il conto pure, e cambia ogni volta.",
+        "en": "The menu is spoken, so is the bill, and it changes every time."
+      },
+      "text": {
+        "it": "All'inizio del tuo turno prendi 1 Crediti.",
+        "en": "At the start of your turn gain 1 Credits."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "vinile": 1,
+        "mattoni": 1
+      },
+      "forza": 1,
+      "fama": 0,
+      "copies": 2,
+      "affinity": {
+        "factions": [
+          "mattarello"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "turnIncome",
+          "params": {
+            "resource": "crediti",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "vigilessa",
+      "name": {
+        "it": "La Vigilessa del Tram",
+        "en": "The Tram Traffic Warden"
+      },
+      "flavour": {
+        "it": "Dirige il traffico intorno al cantiere con fischietto e rassegnazione zen.",
+        "en": "Directs traffic around the works with a whistle and zen resignation."
+      },
+      "text": {
+        "it": "Il Cantiere del Tram non può essere spostato nella sua zona.",
+        "en": "The Tram Works cannot be moved into her zone."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "mattoni": 1,
+        "crediti": 1
+      },
+      "forza": 2,
+      "fama": 1,
+      "copies": 2,
+      "affinity": {
+        "factions": [
+          "umarell"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "blockerImmune",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "tifosa",
+      "name": {
+        "it": "L'Ultras di Basket City",
+        "en": "The Basket City Ultra"
+      },
+      "flavour": {
+        "it": "Ha perso la voce a un derby del 2024 e non l'ha più cercata.",
+        "en": "Lost her voice at a 2024 derby and never went looking for it."
+      },
+      "text": {
+        "it": "Forza 3. Nessuna abilità: conta tanto e urla di più.",
+        "en": "Strength 3. No ability: counts a lot and shouts even more."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "mattoni": 2,
+        "crediti": 1
+      },
+      "forza": 3,
+      "fama": 0,
+      "copies": 2,
+      "abilities": [],
+      "affinity": {
+        "factions": [
+          "ruote"
+        ],
+        "discount": 1
+      }
+    },
+    {
+      "id": "restauratrice",
+      "name": {
+        "it": "L'Archistar dei Portici",
+        "en": "The Portico Starchitect"
+      },
+      "flavour": {
+        "it": "Ha un progetto per mettere un portico anche sopra la tangenziale.",
+        "en": "Has a plan to put a portico over the ring road too."
+      },
+      "text": {
+        "it": "Quando produce Mattoni, ne produce 1 in più.",
+        "en": "When producing Bricks, produces 1 extra."
+      },
+      "cost": {
+        "mattoni": 2,
+        "chip": 1,
+        "crediti": 1
+      },
+      "forza": 2,
+      "fama": 2,
+      "copies": 2,
+      "abilities": [
+        {
+          "effect": "prodBonus",
+          "params": {
+            "resource": "mattoni",
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "professoressa",
+      "name": {
+        "it": "Il Dottorando Eterno",
+        "en": "The Eternal PhD Student"
+      },
+      "flavour": {
+        "it": "Al nono anno di dottorato. La tesi è «quasi pronta» dal 2019.",
+        "en": "Ninth year of his PhD. The thesis has been 'nearly done' since 2019."
+      },
+      "text": {
+        "it": "Cita il relatore: se sei in parità di Forza per il controllo della sua zona, il controllo è tuo.",
+        "en": "Quotes his supervisor: if you are tied on Strength for control of his zone, you take control."
+      },
+      "cost": {
+        "chip": 1,
+        "vinile": 2,
+        "crediti": 1,
+        "mattoni": 1
+      },
+      "forza": 2,
+      "fama": 2,
+      "copies": 2,
+      "abilities": [
+        {
+          "effect": "winsControlTies",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "poliamorosa",
+      "name": {
+        "it": "La Poliamorosa",
+        "en": "The Polyamorous One"
+      },
+      "flavour": {
+        "it": "Ha una relazione in ogni quartiere e un calendario condiviso che il Comune le invidia.",
+        "en": "Has a relationship in every district and a shared calendar the City Council envies."
+      },
+      "text": {
+        "it": "Ovunque: +1 Forza (solo per il controllo) in ogni zona adiacente dove hai almeno un altro personaggio.",
+        "en": "Everywhere: +1 Strength (control only) in every adjacent zone where you have at least one other character."
+      },
+      "cost": {
+        "vinile": 2,
+        "chip": 1
+      },
+      "forza": 1,
+      "fama": 1,
+      "copies": 2,
+      "abilities": [
+        {
+          "effect": "linkedPresence",
+          "params": {
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "goliardo",
+      "name": {
+        "it": "Il Goliardo",
+        "en": "The Goliard"
+      },
+      "flavour": {
+        "it": "Feluca, mantello e una canzone per ogni occasione, soprattutto per quelle sbagliate.",
+        "en": "Feluca, cape and a song for every occasion, especially the wrong ones."
+      },
+      "text": {
+        "it": "Quando lo recluti, pesca 1 carta Dritta (se hai spazio in mano).",
+        "en": "When recruited, draw 1 Tip card (if you have room in hand)."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "vinile": 1,
+        "crediti": 1
+      },
+      "forza": 1,
+      "fama": 1,
+      "copies": 2,
+      "affinity": {
+        "factions": [
+          "goliardi"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "onRecruitDraw",
+          "params": {
+            "amount": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "fighetto",
+      "name": {
+        "it": "Il Fighetto dei Colli",
+        "en": "The Hills Posh Boy"
+      },
+      "flavour": {
+        "it": "Maglioncino sulle spalle anche ad agosto. Per lui Bologna finisce ai viali.",
+        "en": "Sweater over his shoulders even in August. For him, Bologna ends at the ring boulevards."
+      },
+      "text": {
+        "it": "Fama 3. Si rifiuta di andare in Bolognina, Via del Pratello e Stazione (non può essere reclutato, spostato o scambiato lì).",
+        "en": "Fame 3. Refuses to set foot in Bolognina, Pratello Street or the Station (cannot be recruited, moved or swapped there)."
+      },
+      "cost": {
+        "sfoglia": 1,
+        "vinile": 1,
+        "crediti": 2,
+        "chip": 1
+      },
+      "forza": 1,
+      "fama": 3,
+      "copies": 2,
+      "affinity": {
+        "factions": [
+          "collina"
+        ],
+        "discount": 1
+      },
+      "abilities": [
+        {
+          "effect": "forbiddenZones",
+          "params": {
+            "zones": [
+              "bolognina",
+              "pratello",
+              "stazione"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "collaudatore",
+      "name": {
+        "it": "Il Collaudatore",
+        "en": "The Test Rider"
+      },
+      "flavour": {
+        "it": "Per lui la tangenziale è un rettilineo e le rotonde sono curve paraboliche.",
+        "en": "To him the ring road is a straight and every roundabout is a banked curve."
+      },
+      "text": {
+        "it": "Quando si sposta può andare in qualsiasi zona.",
+        "en": "When it moves it may go to any zone."
+      },
+      "cost": {
+        "mattoni": 1,
+        "chip": 1,
+        "crediti": 1
+      },
+      "forza": 2,
+      "fama": 1,
+      "copies": 2,
+      "abilities": [
+        {
+          "effect": "moveAnywhere",
+          "params": {}
+        }
+      ]
+    }
+  ]
+}

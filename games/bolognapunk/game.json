@@ -1,0 +1,23 @@
+{
+  "id": "bolognapunk",
+  "title": "BolognaPunk 2027",
+  "status": "live",
+  "order": 4,
+  "cover": "/assets/cover-bolognapunk.svg",
+  "accent": "#ff6b9a",
+  "players": "1-6",
+  "tags": ["board", "race", "party", "multiplayer", "solo"],
+  "tagline": {
+    "en": "Roll the die and race through a neon Bologna!",
+    "it": "Tira il dado e corri per la Bologna al neon!"
+  },
+  "description": {
+    "en": "A light, chaotic race game for 2 to 6 players across a tongue-in-cheek cyberpunk Bologna, from the Station to San Luca. Draft funny local racers with one power each, then roll a real 3D die: special spaces and powers do the rest. Play alone against bots or invite friends with a link.",
+    "it": "Una corsa leggera e pazza per 2-6 giocatori nella Bologna cyberpunk, dalla Stazione a San Luca. Scegli corridori bolognesi buffi con un potere a testa, poi tira un vero dado 3D: caselle speciali e poteri fanno il resto. Gioca da solo contro i bot o invita gli amici con un link."
+  },
+  "features": {
+    "en": ["Goose-game race on a 3D board of 40 spaces", "24 funny Bologna racers, one power each", "Real 3D die and a narrator that explains every move", "Solo against bots or up to 6 players", "15-25 minutes, English and Italian"],
+    "it": ["Corsa alla gioco dell'oca su un tabellone 3D di 40 caselle", "24 corridori bolognesi buffi, un potere a testa", "Dado 3D vero e una voce che spiega ogni mossa", "Da solo contro i bot o fino a 6 giocatori", "15-25 minuti, in inglese e italiano"]
+  },
+  "server": "server/index.js"
+}

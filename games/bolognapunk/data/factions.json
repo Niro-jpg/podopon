@@ -1,0 +1,59 @@
+{
+  "_doc": "Associazioni (fazioni), regole v3. Una per giocatore, scelta in lobby, niente doppioni. Solo identita': colore delle pedine, stemma (per l'artista, pixel-art 16x16), motto e un 'coro' mostrato quando un loro corridore vince una gara. perk: null per scelta di design (RULES.md par. 9): nessun potere di fazione, cosi' le uniche regole da imparare sono quelle dei corridori.",
+  "factions": [
+    {
+      "id": "goliardi",
+      "name": { "it": "I Goliardi", "en": "The Goliards" },
+      "motto": { "it": "Gaudeamus igitur… e il conto lo paga la matricola.", "en": "Gaudeamus igitur… and the freshman pays the bill." },
+      "cheer": { "it": "Gaudeamus! Offre la matricola!", "en": "Gaudeamus! The freshman's buying!" },
+      "colour": "#8B1E3F",
+      "emblem": { "it": "Feluca a punta con piuma gialla incrociata con un boccale schiumante, su mantello bordeaux.", "en": "Pointed feluca hat with a yellow feather crossed with a foaming tankard, on a burgundy cape." },
+      "perk": null
+    },
+    {
+      "id": "ucs",
+      "name": { "it": "UCS – Unione Centri Sociali", "en": "UCS – Union of Social Centres" },
+      "motto": { "it": "Ogni piazza è nostra, e il martedì c'è assemblea.", "en": "Every square is ours, and Tuesday is assembly night." },
+      "cheer": { "it": "Vittoria! Se ne parla in assemblea.", "en": "Victory! We'll discuss it at the assembly." },
+      "colour": "#D7263D",
+      "emblem": { "it": "Pugno che stringe un disco in vinile, schizzi di vernice spray e una stella a forma di ingranaggio.", "en": "A fist gripping a vinyl record, spray-paint splatters and a cog-shaped star." },
+      "perk": null
+    },
+    {
+      "id": "umarell",
+      "name": { "it": "Comitato Umarell Vigilanza Cantieri", "en": "Umarell Building-Site Watch Committee" },
+      "motto": { "it": "Lì ci andava una putrella più grossa.", "en": "That beam should have been thicker." },
+      "cheer": { "it": "Visto? L'avevamo detto noi.", "en": "See? We told you so." },
+      "colour": "#C9A227",
+      "emblem": { "it": "Coppola e mani intrecciate dietro la schiena davanti a una transenna a strisce gialle e nere.", "en": "Flat cap and hands clasped behind the back in front of a yellow-and-black barrier." },
+      "perk": null
+    },
+    {
+      "id": "collina",
+      "name": { "it": "Circolo della Collina", "en": "The Hill Club" },
+      "motto": { "it": "Scendiamo in centro solo per l'aperitivo.", "en": "We only come down into town for aperitivo." },
+      "cheer": { "it": "Cin cin! Si festeggia in villa.", "en": "Cheers! Party at the villa." },
+      "colour": "#1D4E89",
+      "emblem": { "it": "Stemma blu navy con un colle stilizzato, una barca a vela e un maglioncino annodato sulle spalle.", "en": "Navy crest with a stylised hill, a sailing boat and a sweater knotted over the shoulders." },
+      "perk": null
+    },
+    {
+      "id": "mattarello",
+      "name": { "it": "Confraternita del Mattarello", "en": "Brotherhood of the Rolling Pin" },
+      "motto": { "it": "La sfoglia si tira a mano, il resto si tira avanti.", "en": "Pasta is rolled by hand; everything else, we just roll with." },
+      "cheer": { "it": "A tavola! Ha vinto la sfoglia.", "en": "To the table! The pasta wins." },
+      "colour": "#E9B824",
+      "emblem": { "it": "Mattarello incrociato con una forchetta sopra un tortellino dorato, su tovaglia a quadri.", "en": "Rolling pin crossed with a fork over a golden tortellino, on a checked tablecloth." },
+      "perk": null
+    },
+    {
+      "id": "ruote",
+      "name": { "it": "Collettivo Ruote Libere", "en": "Free Wheels Collective" },
+      "motto": { "it": "Consegniamo tutto, tranne la speranza.", "en": "We deliver everything except hope." },
+      "cheer": { "it": "Consegnato! In anticipo, per una volta.", "en": "Delivered! Early, for once." },
+      "colour": "#2A9D8F",
+      "emblem": { "it": "Ruota di bicicletta attraversata da un fulmine, con uno zaino cubico al centro.", "en": "A bicycle wheel struck by lightning, with a cube delivery backpack in the middle." },
+      "perk": null
+    }
+  ]
+}

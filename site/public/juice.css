@@ -1,0 +1,68 @@
+/* PoDoPon "juice": piccoli effetti condivisi da home e giochi (transizioni, scintille, cursore, dettagli). */
+
+/* --- tendina a barre pixel tra una pagina e l'altra --- */
+.jz-wipe { position: fixed; inset: 0; z-index: 2147483000; display: flex; pointer-events: none; }
+.jz-wipe i { flex: 1; background: #1b1438; transform: scaleY(1); transform-origin: top; transition: transform .34s steps(7); }
+.jz-wipe i:nth-child(odd) { background: #2d2357; transform-origin: bottom; }
+.jz-wipe i:nth-child(1) { transition-delay: 0ms; } .jz-wipe i:nth-child(2) { transition-delay: 30ms; }
+.jz-wipe i:nth-child(3) { transition-delay: 60ms; } .jz-wipe i:nth-child(4) { transition-delay: 90ms; }
+.jz-wipe i:nth-child(5) { transition-delay: 120ms; } .jz-wipe i:nth-child(6) { transition-delay: 150ms; }
+.jz-wipe i:nth-child(7) { transition-delay: 180ms; } .jz-wipe i:nth-child(8) { transition-delay: 210ms; }
+.jz-wipe.open i { transform: scaleY(0); }
+.jz-wipe b {
+  position: absolute; left: 0; right: 0; top: 46%; text-align: center; z-index: 1;
+  font: 400 16px/1.6 'Press Start 2P', monospace; color: #ffd43b; letter-spacing: 1px;
+  text-shadow: 3px 3px 0 #ff6b9a; transition: opacity .15s steps(2);
+}
+.jz-wipe b::after { content: ''; display: block; width: 96px; height: 8px; margin: 14px auto 0; background:
+  linear-gradient(90deg, #63e6a5 0 33%, transparent 33% 100%); background-size: 24px 8px; animation: jz-load .5s steps(3) infinite; }
+.jz-wipe.open b { opacity: 0; }
+@keyframes jz-load { to { background-position: 24px 0; } }
+
+/* --- scintille a quadretti sul clic --- */
+.jz-p {
+  position: fixed; width: 6px; height: 6px; z-index: 2147482000; pointer-events: none;
+  animation: jz-p .5s steps(6) forwards;
+}
+.jz-p.big { width: 10px; height: 10px; animation-duration: .9s; }
+@keyframes jz-p {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
+}
+.jz-ring {
+  position: fixed; width: 8px; height: 8px; margin: -4px 0 0 -4px; z-index: 2147482000; pointer-events: none;
+  box-shadow: 0 0 0 3px #ffd43b; animation: jz-ring .32s steps(4) forwards;
+}
+@keyframes jz-ring { to { transform: scale(4.5); opacity: 0; box-shadow: 0 0 0 1px #ffd43b; } }
+
+/* --- tocchi generali --- */
+::selection { background: #ff6b9a; color: #1b1438; }
+:where(button, a, [role="button"], summary, select):focus-visible { outline: 4px solid #ffd43b; outline-offset: 3px; }
+:where(button, .btn, [role="button"]) { transition: filter .08s steps(2); }
+:where(button, .btn, [role="button"]):not(:disabled):active { filter: brightness(1.18) saturate(1.1); }
+:where(button, .btn):disabled { cursor: not-allowed; }
+html { scrollbar-color: #4a3d86 #1b1438; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #1b1438; }
+::-webkit-scrollbar-thumb { background: #4a3d86; border: 2px solid #1b1438; }
+::-webkit-scrollbar-thumb:hover { background: #ff6b9a; }
+
+/* cursore pixel (i giochi che impostano il proprio, es. il mirino, hanno la precedenza) */
+html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath d='M2 2h3v3h3v3h3v3h3v3h3v3h-6v3h3v3h-6v-6H8v3H5v-3H2z' fill='%23fff4d6' stroke='%231b1438' stroke-width='2'/%3E%3C/svg%3E") 2 2, auto; }
+
+/* --- comparsa a scorrimento (home) --- */
+.jz-rv { opacity: 0; transform: translateY(28px); }
+.jz-rv.in { opacity: 1; transform: none; transition: opacity .45s steps(5), transform .45s steps(6); }
+
+/* --- elemento che "salta" quando cambia (punteggi, contatori) --- */
+.jz-bump { animation: jz-bump .3s steps(4); }
+@keyframes jz-bump { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-3deg); } 100% { transform: scale(1); } }
+
+/* --- avviso che esce dal basso --- */
+.jz-toast {
+  position: fixed; left: 50%; bottom: 110px; transform: translate(-50%, 20px); z-index: 2147481000;
+  background: #fff4d6; color: #1b1438; font: 700 18px/1.2 'Pixelify Sans', sans-serif; padding: 10px 16px;
+  box-shadow: 0 -4px 0 #1b1438, 0 4px 0 #1b1438, -4px 0 0 #1b1438, 4px 0 0 #1b1438, 0 10px 0 rgba(0, 0, 0, .35);
+  opacity: 0; transition: opacity .15s steps(3), transform .2s steps(4); pointer-events: none;
+}
+.jz-toast.in { opacity: 1; transform: translate(-50%, 0); }

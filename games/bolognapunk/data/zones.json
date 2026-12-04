@@ -1,0 +1,165 @@
+{
+  "_doc": "Zone attraversate dal percorso, in ordine. from/to: prima e ultima casella del tratto (indici di track.json). landmark: suggerimento (inglese) per il modello 3D.",
+  "zones": [
+    {
+      "id": "stazione",
+      "name": {
+        "it": "Stazione Centrale",
+        "en": "Central Station"
+      },
+      "landmark": "Big station hall with a neon clock and a departures board",
+      "from": 0,
+      "to": 2
+    },
+    {
+      "id": "bolognina",
+      "name": {
+        "it": "Bolognina",
+        "en": "Bolognina"
+      },
+      "landmark": "Lively multicultural district with old workers' housing and murals, tram works fences",
+      "from": 3,
+      "to": 5
+    },
+    {
+      "id": "tecnopolo",
+      "name": {
+        "it": "Tecnopolo",
+        "en": "Tecnopolo"
+      },
+      "landmark": "Converted tobacco factory hosting a glowing supercomputer",
+      "from": 6,
+      "to": 7
+    },
+    {
+      "id": "fiera",
+      "name": {
+        "it": "Fiera",
+        "en": "Fair District"
+      },
+      "landmark": "Modernist exhibition halls and towers, a maze of pavilions",
+      "from": 8,
+      "to": 9
+    },
+    {
+      "id": "pilastro",
+      "name": {
+        "it": "Pilastro",
+        "en": "Pilastro"
+      },
+      "landmark": "Long curved housing block (\"il Virgolone\") with gardens and a bus terminus",
+      "from": 10,
+      "to": 11
+    },
+    {
+      "id": "universita",
+      "name": {
+        "it": "Zona Universitaria",
+        "en": "University District"
+      },
+      "landmark": "Old university palace, Piazza Verdi with students on the steps",
+      "from": 12,
+      "to": 13
+    },
+    {
+      "id": "indipendenza",
+      "name": {
+        "it": "Via Indipendenza",
+        "en": "Via Indipendenza"
+      },
+      "landmark": "Straight arcaded shopping street closed to traffic on weekends (T-Days)",
+      "from": 14,
+      "to": 15
+    },
+    {
+      "id": "duetorri",
+      "name": {
+        "it": "Due Torri",
+        "en": "Two Towers"
+      },
+      "landmark": "The two medieval leaning towers, one tall and one short",
+      "from": 16,
+      "to": 17
+    },
+    {
+      "id": "quadrilatero",
+      "name": {
+        "it": "Quadrilatero",
+        "en": "Quadrilatero Market"
+      },
+      "landmark": "Narrow medieval market lanes with food stalls and taverns",
+      "from": 18,
+      "to": 19
+    },
+    {
+      "id": "piazza",
+      "name": {
+        "it": "Piazza Maggiore",
+        "en": "Piazza Maggiore"
+      },
+      "landmark": "Main square with the unfinished basilica facade and the Neptune fountain",
+      "from": 20,
+      "to": 21
+    },
+    {
+      "id": "pratello",
+      "name": {
+        "it": "Via del Pratello",
+        "en": "Pratello Street"
+      },
+      "landmark": "Bohemian street of taverns and low porticoes",
+      "from": 22,
+      "to": 23
+    },
+    {
+      "id": "borgopanigale",
+      "name": {
+        "it": "Borgo Panigale",
+        "en": "Borgo Panigale"
+      },
+      "landmark": "Fictional \"Scudati\" superbike factory with a red test track",
+      "from": 24,
+      "to": 25
+    },
+    {
+      "id": "barca",
+      "name": {
+        "it": "La Barca",
+        "en": "La Barca"
+      },
+      "landmark": "Football stadium with a tower and the long \"Treno\" housing block",
+      "from": 26,
+      "to": 27
+    },
+    {
+      "id": "casalecchio",
+      "name": {
+        "it": "Casalecchio di Reno",
+        "en": "Casalecchio di Reno"
+      },
+      "landmark": "River Reno with a weir and the fictional \"UniPollo Arena\"",
+      "from": 28,
+      "to": 30
+    },
+    {
+      "id": "colli",
+      "name": {
+        "it": "Colli Bolognesi",
+        "en": "Bologna Hills"
+      },
+      "landmark": "Green hills with villas, cypresses and a shuttle bus",
+      "from": 31,
+      "to": 32
+    },
+    {
+      "id": "sanluca",
+      "name": {
+        "it": "Portico di San Luca",
+        "en": "San Luca Portico"
+      },
+      "landmark": "The very long uphill portico of 666 arches leading to the hilltop sanctuary",
+      "from": 33,
+      "to": 39
+    }
+  ]
+}

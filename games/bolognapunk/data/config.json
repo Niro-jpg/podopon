@@ -1,0 +1,36 @@
+{
+  "_doc": "Costanti delle regole v3 ('La Corsa'). Fonte di verita' numerica: se RULES.md e questo file non coincidono, vale questo file. Tempi in secondi.",
+  "rulesVersion": 3,
+  "game": "race",
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "racesByPlayers": { "2": 5, "3": 4, "4": 3, "5": 2, "6": 2 },
+  "draftPoolExtra": 2,
+  "placePoints": [3, 2, 1],
+  "firstRaceStarter": "lastDrafter",
+  "nextRaceStarter": "fewestPoints",
+  "osteriaExit": 4,
+  "turboBonus": 2,
+  "lastBonus": 2,
+  "chainDepthCap": 3,
+  "chainMovesCap": 24,
+  "maxRoundsPerRace": 40,
+  "logMax": 600,
+  "factionsDefault": ["goliardi", "ucs", "umarell", "collina", "mattarello", "ruote"],
+  "timers": {
+    "draftPick": 20,
+    "chooseRunner": 20,
+    "roll": 15,
+    "choice": 12,
+    "betweenRaces": 8,
+    "botDelay": 1.5,
+    "timeoutsBeforeBot": 2,
+    "disconnectGrace": 30
+  },
+  "estimate": {
+    "secondsPerRoll": 12,
+    "secondsPerSkippedTurn": 3,
+    "secondsPerDraftPick": 8,
+    "secondsPerRunnerChoice": 10
+  }
+}

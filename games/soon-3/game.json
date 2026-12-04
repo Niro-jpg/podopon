@@ -1,0 +1,13 @@
+{
+  "id": "soon-3",
+  "title": "???",
+  "status": "soon",
+  "order": 10,
+  "cover": "/assets/cover-soon-3.svg",
+  "accent": "#ffa94d",
+  "tags": ["soon"],
+  "tagline": {
+    "en": "A new game is cooking…",
+    "it": "Un nuovo gioco è in arrivo…"
+  }
+}

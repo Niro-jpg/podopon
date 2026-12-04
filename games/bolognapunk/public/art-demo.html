@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BolognaPunk – Galleria carte</title>
+<style>
+  @font-face { font-family: 'Press Start 2P'; src: url('/vendor/fonts/press-start-2p-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Pixelify Sans'; font-weight: 400; src: url('/vendor/fonts/pixelify-sans-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Pixelify Sans'; font-weight: 700; src: url('/vendor/fonts/pixelify-sans-latin-700-normal.woff2') format('woff2'); font-display: swap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1b1438; color: #fff4d6; font-family: 'Pixelify Sans', sans-serif; font-size: 16px; line-height: 1.3; }
+  header { position: sticky; top: 0; z-index: 5; background: #2d2357; border-bottom: 3px solid #4a3d86; padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  h1 { font-family: 'Press Start 2P', monospace; font-size: 12px; margin: 0; color: #ff6b9a; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0; }
+  nav a, button { font: inherit; color: #fff4d6; background: #3d3170; border: 2px solid #4a3d86; padding: 2px 8px; text-decoration: none; cursor: pointer; border-radius: 0; box-shadow: 2px 2px 0 #120c2a; }
+  button[aria-pressed="true"] { background: #ff6b9a; color: #120c2a; }
+  main { padding: 8px 16px 48px; max-width: 1400px; margin: 0 auto; }
+  h2 { font-family: 'Press Start 2P', monospace; font-size: 13px; color: #ffd43b; margin: 32px 0 14px; scroll-margin-top: 70px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 20px 18px; align-items: flex-start; }
+  .cell { display: flex; flex-direction: column; gap: 6px; }
+  .cell .meta { font-size: 13px; color: #cbbdf2; max-width: 240px; }
+  .cell .meta .fb { color: #ff6b9a; font-weight: 700; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 16px; min-width: 120px; max-width: 160px; }
+  .bg { background: #120c2a; padding: 6px; border: 2px solid #4a3d86; display: inline-flex; gap: 6px; align-items: center; }
+  #report { background: #2d2357; border: 2px solid #4a3d86; padding: 8px 12px; margin-top: 16px; }
+  #report div { margin: 3px 0; }
+</style>
+<link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<header>
+  <h1>BOLOGNAPUNK ART</h1>
+  <nav>
+    <a href="#racers">Corridori</a><a href="#events">Eventi</a><a href="#emblems">Emblemi</a><a href="#pawns">Pedine</a><a href="#states">Stati</a><a href="#report">Report</a>
+  </nav>
+  <span>
+    <button id="lang-it" aria-pressed="true">IT</button> <button id="lang-en" aria-pressed="false">EN</button>
+  </span>
+</header>
+<main id="app"></main>
+<!-- generato da tools/build-art-data.js (la piattaforma serve solo public/) -->
+<script src="art-data.js"></script>
+<script type="module" src="art-demo.js"></script>
+</body>
+</html>

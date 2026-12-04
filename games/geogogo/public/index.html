@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1b1438">
+  <meta name="description" content="GeoGoGo: a multiplayer geography game. Guess flags, shapes and find countries on the map, faster than your friends!">
+  <title>GeoGoGo</title>
+  <base href="/play/geogogo/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/juice.css">
+  <script src="/juice.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="back" href="/" id="back-home" data-t-label="backHomeLabel"><span class="back-arrow" aria-hidden="true">&lt;</span> <span data-t="backHome">PoDoPon</span></a>
+    <div class="brand" aria-hidden="true"><span class="b1">Geo</span><span class="b2">Go</span><span class="b3">Go</span></div>
+    <div class="top-tools">
+      <button class="chip-btn" id="btn-sound" type="button"></button>
+      <div class="lang" role="group" aria-label="Language">
+        <button class="chip-btn" id="lang-en" type="button" data-lang="en">EN</button>
+        <button class="chip-btn" id="lang-it" type="button" data-lang="it">IT</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="screen-home" class="screen page" hidden></section>
+    <section id="screen-lobby" class="screen page" hidden></section>
+    <section id="screen-game" class="screen" hidden></section>
+    <section id="screen-results" class="screen page" hidden></section>
+  </main>
+
+  <div id="toasts" aria-live="polite"></div>
+  <div id="conn-banner" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="avatar.js"></script>
+  <script src="sound.js"></script>
+  <script src="fx.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "id": "tankoko",
+  "title": "TanKoKo",
+  "status": "live",
+  "order": 3,
+  "cover": "/assets/cover-tankoko.svg",
+  "accent": "#ffa94d",
+  "players": "1-8",
+  "tags": ["action", "multiplayer", "solo"],
+  "tagline": {
+    "en": "Tiny tanks, bouncing shells, one hit and you're out!",
+    "it": "Carri minuscoli, colpi che rimbalzano, un colpo e sei fuori!"
+  },
+  "description": {
+    "en": "A top-down 3D tank arena: slow toy tanks, shells that ricochet off the walls and one hit kills. Fight up to 8 players in free-for-all rounds with map votes, or team up against endless waves of zombie tanks and bosses.",
+    "it": "Un'arena 3D vista dall'alto con carri armati giocattolo: carri lenti, colpi che rimbalzano sui muri e un solo colpo uccide. Sfida fino a 8 giocatori in round tutti contro tutti con voto della mappa, oppure fate squadra contro ondate infinite di carri zombie e boss."
+  },
+  "features": {
+    "en": ["Ricocheting shells and sneaky mines", "7 limited power-ups: rocket, laser, shield and more", "Free-for-all rounds with bots and map voting", "Zombie waves with bosses, 1 to 4 players co-op", "10 hand-made arenas"],
+    "it": ["Colpi che rimbalzano e mine insidiose", "7 power-up a uso limitato: razzo, laser, scudo e altri", "Round tutti contro tutti con bot e voto della mappa", "Ondate di zombie con boss, cooperativa da 1 a 4", "10 arene fatte a mano"]
+  },
+  "server": "server/index.js"
+}

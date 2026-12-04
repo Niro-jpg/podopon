@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1b1438">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="GoBonBon: a multiplayer word game. Find more words than your friends!">
+  <title>GoBonBon</title>
+  <base href="/play/gobonbon/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="/vendor/fonts/press-start-2p-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="effects.css">
+  <link rel="stylesheet" href="/juice.css">
+  <script src="/juice.js"></script>
+</head>
+<body>
+  <!-- sfondo: quadratini pixel (i dolcetti fluttuanti li aggiunge app.js) -->
+  <div class="bg-deco" aria-hidden="true">
+    <i class="px p1 big"></i><i class="px p2"></i><i class="px p3 big"></i><i class="px p4"></i><i class="px p5"></i><i class="px p6"></i>
+  </div>
+
+  <main id="app">
+    <section id="screen-home" class="screen page" hidden></section>
+    <section id="screen-lobby" class="screen page" hidden></section>
+
+    <section id="screen-game" class="screen" hidden>
+      <div class="game-main">
+        <div class="topbar">
+          <div class="pill timer" id="g-timer">
+            <svg class="hourglass" viewBox="0 0 9 9" aria-hidden="true"><path fill="currentColor" d="M0 0h9v1H0zM1 1h1v1H1zM7 1h1v1H7zM2 2h1v1H2zM6 2h1v1H6zM3 3h1v1H3zM5 3h1v1H5zM4 4h1v1H4zM3 5h1v1H3zM5 5h1v1H5zM2 6h1v1H2zM6 6h1v1H6zM1 7h1v1H1zM7 7h1v1H7zM0 8h9v1H0z"/><path fill="#ffd43b" d="M4 2h1v2H4zM4 5h1v1H4zM3 6h3v1H3zM2 7h5v1H2z"/></svg>
+            <span id="g-time">0:00</span>
+          </div>
+          <div class="round-info"><div id="g-info-1"></div><div class="muted" id="g-info-2"></div></div>
+          <div class="pill score" id="g-score"><span id="g-pts">0</span>&nbsp;<span data-t="pt">PT</span></div>
+        </div>
+        <div class="mascot-row">
+          <div class="sound-slot" id="g-sound"></div>
+          <div class="me-avatar" id="g-avatar"></div>
+          <div class="bubble" id="g-bubble"><span id="g-word"></span></div>
+          <div class="combo" id="g-combo" hidden></div>
+          <svg class="sparkle s1" viewBox="0 0 5 5" aria-hidden="true"><path d="M2 0h1v1H2zM1 1h3v1H1zM0 2h5v1H0zM1 3h3v1H1zM2 4h1v1H2z"/></svg>
+          <svg class="sparkle s2" viewBox="0 0 5 5" aria-hidden="true"><path d="M2 0h1v1H2zM1 1h3v1H1zM0 2h5v1H0zM1 3h3v1H1zM2 4h1v1H2z"/></svg>
+        </div>
+        <div class="board-wrap">
+          <div class="board" id="g-board"></div>
+          <div class="countdown" id="g-countdown" hidden><div class="count-num" id="g-count-num">3</div></div>
+          <div class="board-cover" id="g-cover" hidden></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-round" id="g-clear" aria-label="Clear">
+            <svg viewBox="0 0 7 7" aria-hidden="true"><path fill="currentColor" d="M0 0h2v1H0zM5 0h2v1H5zM0 1h3v1H0zM4 1h3v1H4zM1 2h5v1H1zM2 3h3v1H2zM1 4h5v1H1zM0 5h3v1H0zM4 5h3v1H4zM0 6h2v1H0zM5 6h2v1H5z"/></svg>
+          </button>
+          <button class="btn btn-primary btn-big" id="g-confirm" data-t="confirm">Submit</button>
+        </div>
+      </div>
+      <aside class="game-side">
+        <div class="opponents" id="g-players"></div>
+        <div class="mywords">
+          <div class="mywords-head"><span id="g-words-title">Your words</span><span class="count" id="g-count">0</span></div>
+          <div class="chips" id="g-words"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="screen-results" class="screen page" hidden></section>
+  </main>
+
+  <!-- banner pubblicitario: elemento fisso, mai ricreato (non si ricarica a ogni aggiornamento) -->
+  <aside id="ad-slot" class="ad-slot" hidden></aside>
+
+  <div id="modal-root"></div>
+  <div class="hurry-vignette" aria-hidden="true"></div>
+  <div id="announce" aria-live="polite"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="conn-banner" hidden></div>
+
+  <script src="i18n.js"></script>
+  <script src="avatar.js"></script>
+  <script src="sound.js"></script>
+  <script src="fx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

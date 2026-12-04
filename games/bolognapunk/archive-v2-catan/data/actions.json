@@ -1,0 +1,269 @@
+{
+  "_doc": "Carte Dritta (carte azione). Si comprano con config.cardCost. Al massimo config.cardsPlayablePerTurn per turno, mai nel turno in cui le compri. effect dal vocabolario chiuso; i parametri dell'azione playCard sono descritti in RULES.md.",
+  "cards": [
+    {
+      "id": "scambio_portico",
+      "name": {
+        "it": "Scambio di Portico",
+        "en": "Portico Swap"
+      },
+      "text": {
+        "it": "Scegli due personaggi qualsiasi in zone diverse: si scambiano di posto.",
+        "en": "Pick any two characters in different zones: they swap places."
+      },
+      "copies": 3,
+      "effect": "swap",
+      "params": {
+        "scope": "any"
+      },
+      "flavour": {
+        "it": "«Scusa, questo era il mio posto sotto il portico.»",
+        "en": "\"Sorry, that was my spot under the portico.\""
+      }
+    },
+    {
+      "id": "rimpasto",
+      "name": {
+        "it": "Rimpasto di Giunta",
+        "en": "Council Reshuffle"
+      },
+      "text": {
+        "it": "Scegli due tuoi personaggi in zone diverse: si scambiano di posto. Poi prendi 1 risorsa a scelta.",
+        "en": "Pick two of your characters in different zones: they swap places. Then gain 1 resource of your choice."
+      },
+      "copies": 2,
+      "effect": "swap",
+      "params": {
+        "scope": "own",
+        "bonusResource": 1
+      },
+      "flavour": {
+        "it": "Stessa giunta, poltrone diverse.",
+        "en": "Same council, different chairs."
+      }
+    },
+    {
+      "id": "monopattino",
+      "name": {
+        "it": "Monopattino Condiviso",
+        "en": "Shared Scooter"
+      },
+      "text": {
+        "it": "Sposta un tuo personaggio in qualsiasi zona (rispettando la capienza).",
+        "en": "Move one of your characters to any zone (capacity applies)."
+      },
+      "copies": 2,
+      "effect": "moveCharacter",
+      "params": {},
+      "flavour": {
+        "it": "Lasciato in mezzo al marciapiede, come da tradizione.",
+        "en": "Left in the middle of the pavement, as tradition demands."
+      }
+    },
+    {
+      "id": "ordinanza",
+      "name": {
+        "it": "Ordinanza Comunale",
+        "en": "City Ordinance"
+      },
+      "text": {
+        "it": "Sposta il Cantiere del Tram e ruba 1 risorsa a caso a un giocatore presente in quella zona.",
+        "en": "Move the Tram Works and steal 1 random resource from a player present in that zone."
+      },
+      "copies": 3,
+      "effect": "moveBlocker",
+      "params": {},
+      "flavour": {
+        "it": "Firmata alle 23:59 di venerdì.",
+        "en": "Signed at 11:59 p.m. on a Friday."
+      }
+    },
+    {
+      "id": "deviazione",
+      "name": {
+        "it": "Deviazione del Tram",
+        "en": "Tram Diversion"
+      },
+      "flavour": {
+        "it": "Il percorso alternativo passa da casa tua. Anzi, dentro.",
+        "en": "The diversion goes past your house. Actually, through it."
+      },
+      "text": {
+        "it": "Sposta il Cantiere del Tram in una zona adiacente a quella dove si trova (senza rubare). Prendi 1 Crediti di rimborso disagi.",
+        "en": "Move the Tram Works to a zone adjacent to its current one (no stealing). Gain 1 Credit as inconvenience refund."
+      },
+      "copies": 2,
+      "effect": "moveBlocker",
+      "params": {
+        "adjacentOnly": true,
+        "steal": false,
+        "gain": {
+          "crediti": 1
+        }
+      }
+    },
+    {
+      "id": "pranzo_nonna",
+      "name": {
+        "it": "Pranzo dalla Nonna",
+        "en": "Lunch at Grandma's"
+      },
+      "text": {
+        "it": "Prendi 2 risorse a scelta dalla banca.",
+        "en": "Take 2 resources of your choice from the bank."
+      },
+      "copies": 2,
+      "effect": "gainResources",
+      "params": {
+        "amount": 2
+      },
+      "flavour": {
+        "it": "«Mangia, che sei sciupato.»",
+        "en": "\"Eat, you look so thin.\""
+      }
+    },
+    {
+      "id": "colletta",
+      "name": {
+        "it": "Colletta di Quartiere",
+        "en": "Neighbourhood Whip-round"
+      },
+      "text": {
+        "it": "Nomina una risorsa: ogni altro giocatore te ne dà 1 (se ce l'ha).",
+        "en": "Name a resource: every other player gives you 1 of it (if they have it)."
+      },
+      "copies": 2,
+      "effect": "monopoly",
+      "params": {
+        "amount": 1
+      },
+      "flavour": {
+        "it": "Passa il cappello, tutti mettono qualcosa, nessuno sa per cosa.",
+        "en": "The hat goes round; everyone chips in; nobody knows what for."
+      }
+    },
+    {
+      "id": "bando",
+      "name": {
+        "it": "Bando Comunale",
+        "en": "City Grant"
+      },
+      "text": {
+        "it": "In questo turno il prossimo reclutamento costa 2 risorse in meno.",
+        "en": "This turn your next recruitment costs 2 fewer resources."
+      },
+      "copies": 2,
+      "effect": "recruitDiscount",
+      "params": {
+        "amount": 2
+      },
+      "flavour": {
+        "it": "Scadenza: ieri.",
+        "en": "Deadline: yesterday."
+      }
+    },
+    {
+      "id": "assemblea",
+      "name": {
+        "it": "Assemblea Cittadina",
+        "en": "Town Assembly"
+      },
+      "text": {
+        "it": "La Gentrificazione arretra di 2 caselle.",
+        "en": "Gentrification moves back 2 spaces."
+      },
+      "copies": 2,
+      "effect": "threatDelay",
+      "params": {
+        "amount": 2
+      },
+      "flavour": {
+        "it": "Durata prevista: un'ora. Durata reale: fino alle tre.",
+        "en": "Planned length: one hour. Actual length: until 3 a.m."
+      }
+    },
+    {
+      "id": "corteo",
+      "name": {
+        "it": "Corteo",
+        "en": "March"
+      },
+      "text": {
+        "it": "Alla prossima Ondata la tua Difesa è +3.",
+        "en": "At the next Wave your Defence is +3."
+      },
+      "copies": 2,
+      "effect": "defenseBoost",
+      "params": {
+        "amount": 3
+      },
+      "flavour": {
+        "it": "Partenza da Piazza dell'Unità, arrivo quando arriva.",
+        "en": "Starts at the square, ends whenever it ends."
+      }
+    },
+    {
+      "id": "domenica_pedonale",
+      "name": {
+        "it": "Domenica Pedonale",
+        "en": "Car-free Sunday"
+      },
+      "text": {
+        "it": "In questo turno hai 3 spostamenti gratuiti in più.",
+        "en": "This turn you get 3 extra free moves."
+      },
+      "copies": 1,
+      "effect": "extraMoves",
+      "params": {
+        "amount": 3
+      },
+      "flavour": {
+        "it": "Il centro è di chi cammina. E di chi va in bici sul marciapiede.",
+        "en": "The centre belongs to walkers. And to cyclists on the pavement."
+      }
+    },
+    {
+      "id": "messa_a_punto",
+      "name": {
+        "it": "Messa a Punto del Motore",
+        "en": "Engine Tuning"
+      },
+      "flavour": {
+        "it": "Due giri di chiave inglese e il motorino del nonno fa i 140.",
+        "en": "Two turns of the spanner and grandpa's scooter hits 140."
+      },
+      "text": {
+        "it": "In questo turno hai 2 spostamenti gratuiti in più. Prendi 1 Chip.",
+        "en": "This turn you get 2 extra free moves. Gain 1 Chip."
+      },
+      "copies": 2,
+      "effect": "extraMoves",
+      "params": {
+        "amount": 2,
+        "gain": {
+          "chip": 1
+        }
+      }
+    },
+    {
+      "id": "medaglia",
+      "name": {
+        "it": "Medaglia del Quartiere",
+        "en": "Neighbourhood Medal"
+      },
+      "text": {
+        "it": "1 PV. Tienila coperta: non va in mano e non si gioca.",
+        "en": "1 VP. Keep it face down: it does not go in your hand and is never played."
+      },
+      "copies": 3,
+      "effect": "vp",
+      "params": {
+        "amount": 1
+      },
+      "flavour": {
+        "it": "Consegnata dal presidente del quartiere in persona, con buffet.",
+        "en": "Handed over by the district president himself, buffet included."
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "GoBonBon",
+  "short_name": "GoBonBon",
+  "start_url": "/play/gobonbon/",
+  "display": "standalone",
+  "background_color": "#1b1438",
+  "theme_color": "#1b1438",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

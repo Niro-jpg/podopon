@@ -1,0 +1,23 @@
+{
+  "id": "gobonbon",
+  "title": "GoBonBon",
+  "status": "live",
+  "order": 1,
+  "cover": "/assets/cover-gobonbon.svg",
+  "accent": "#63e6a5",
+  "players": "1-12",
+  "tags": ["word", "multiplayer"],
+  "tagline": {
+    "en": "Swipe letters, find words, beat your friends!",
+    "it": "Trascina le lettere, trova le parole, batti gli amici!"
+  },
+  "description": {
+    "en": "Find words on a letter grid by swiping across adjacent letters. Create a room, send the link to your friends and see who finds the most words.",
+    "it": "Trova le parole sulla griglia di lettere trascinando il dito tra lettere adiacenti. Crea una stanza, manda il link agli amici e scopri chi ne trova di più."
+  },
+  "features": {
+    "en": ["Invite friends with a link", "7 game modes", "5 languages", "Custom characters", "Power-ups"],
+    "it": ["Invita gli amici con un link", "7 modalità di gioco", "5 lingue", "Personaggi personalizzabili", "Potenziamenti"]
+  },
+  "server": "server/index.js"
+}

@@ -1,0 +1,766 @@
+{
+  "_doc": "Corridori (regole v3). Ogni corridore ha UN potere: power.trigger (quando scatta) e power.effect (cosa fa, un gestore per tipo nel motore) dal vocabolario chiuso di RULES.md par. 12. text: frase mostrata sulla carta (IT max 90 caratteri). gender: m/f per l'accordo dei testi italiani del log. tags: parole chiave per il generatore di ritratti. tier: suggerimento per il draft dei bot (A forte, B medio, C situazionale) ricavato dalle simulazioni.",
+  "racers": [
+    {
+      "id": "umarell",
+      "name": {
+        "it": "L'Umarell",
+        "en": "The Umarell"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Mani dietro la schiena, sguardo fisso sul cantiere del tram dal 2022.",
+        "en": "Hands behind his back, eyes on the tram works since 2022."
+      },
+      "text": {
+        "it": "I Cantieri non lo fermano: li sorveglia. Chi lo supera col dado torna indietro di 2.",
+        "en": "Building Sites never stop him: he supervises. Whoever rolls past him goes back 2."
+      },
+      "tags": [
+        "umarell",
+        "old man",
+        "flat cap",
+        "hands behind back",
+        "construction site"
+      ],
+      "power": {
+        "trigger": "passedBy",
+        "effect": "watchSites",
+        "params": {
+          "kind": "cantiere",
+          "pushBack": 2
+        }
+      },
+      "tier": "C"
+    },
+    {
+      "id": "rider",
+      "name": {
+        "it": "Il Rider Contromano",
+        "en": "The Wrong-Way Rider"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Consegna in dieci minuti, sotto i portici, contromano, col cubo in spalla.",
+        "en": "Delivers in ten minutes, under the porticoes, the wrong way, cube on his back."
+      },
+      "text": {
+        "it": "Se chi gli sta subito davanti tira 4 o più, lo tallona: avanza di 3.",
+        "en": "If the racer just ahead of him rolls 4 or more, he tails them: moves 3 forward."
+      },
+      "tags": [
+        "rider",
+        "bike",
+        "delivery backpack",
+        "helmet"
+      ],
+      "power": {
+        "trigger": "otherRoll",
+        "effect": "tailAhead",
+        "params": {
+          "faces": [
+            4,
+            5,
+            6
+          ],
+          "steps": 3
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "poliamorosa",
+      "name": {
+        "it": "La Poliamorosa",
+        "en": "The Polyamorous One"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Ha una relazione in ogni quartiere e un calendario condiviso che il Comune le invidia.",
+        "en": "Has a relationship in every district and a shared calendar the City Council envies."
+      },
+      "text": {
+        "it": "Se qualcuno parte col dado dalla sua casella, lei lo segue fermandosi una dietro.",
+        "en": "If someone rolls and leaves from her space, she follows, stopping one space behind."
+      },
+      "tags": [
+        "poliamorosa",
+        "hearts",
+        "smartphone calendar",
+        "colourful"
+      ],
+      "power": {
+        "trigger": "otherDeparts",
+        "effect": "follow",
+        "params": {
+          "range": 0,
+          "behind": 1
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "punkabbestia",
+      "name": {
+        "it": "Il Punkabbestia col Cane",
+        "en": "The Punk with the Dog"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Il cane ha più follower di lui. Ed è anche più educato.",
+        "en": "The dog has more followers than he does. And better manners."
+      },
+      "text": {
+        "it": "Il cane fa la guardia: chi finirebbe sulla sua casella si ferma prima, e lui avanza di 1.",
+        "en": "The dog keeps guard: whoever would stop on his space stops short, and he moves 1."
+      },
+      "tags": [
+        "punk",
+        "dog",
+        "mohawk",
+        "patches"
+      ],
+      "power": {
+        "trigger": "passive",
+        "effect": "dogGuard",
+        "params": {
+          "gain": 1
+        }
+      },
+      "tier": "A"
+    },
+    {
+      "id": "goliardo",
+      "name": {
+        "it": "Il Goliardo",
+        "en": "The Goliard"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Feluca, mantello e una canzone per ogni occasione, soprattutto per quelle sbagliate.",
+        "en": "Feluca, cape and a song for every occasion, especially the wrong ones."
+      },
+      "text": {
+        "it": "Fa tirare il dado al primo in gara, che per offrire da bere arretra di 3.",
+        "en": "Makes the race leader roll his die; the leader buys a round and steps back 3."
+      },
+      "tags": [
+        "goliardo",
+        "feluca hat",
+        "cape",
+        "tankard"
+      ],
+      "power": {
+        "trigger": "beforeRoll",
+        "effect": "leaderPays",
+        "params": {
+          "back": 3
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "fighetto",
+      "name": {
+        "it": "Il Fighetto dei Colli",
+        "en": "The Hills Posh Boy"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Maglioncino sulle spalle anche ad agosto. Per lui Bologna finisce ai viali.",
+        "en": "Sweater over his shoulders even in August. For him, Bologna ends at the ring boulevards."
+      },
+      "text": {
+        "it": "Snobba Bolognina, Pilastro, Barca e Casalecchio: se ci finisce andando avanti, va oltre.",
+        "en": "Snubs Bolognina, Pilastro, Barca and Casalecchio: if he'd stop there moving forward, he skips past."
+      },
+      "tags": [
+        "fighetto",
+        "posh",
+        "sweater on shoulders",
+        "sunglasses"
+      ],
+      "power": {
+        "trigger": "passive",
+        "effect": "avoidZones",
+        "params": {
+          "zones": [
+            "bolognina",
+            "pilastro",
+            "barca",
+            "casalecchio"
+          ]
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "collaudatore",
+      "name": {
+        "it": "Il Collaudatore",
+        "en": "The Test Rider"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Per lui la tangenziale è un rettilineo e le rotonde sono curve paraboliche.",
+        "en": "To him the ring road is a straight and every roundabout is a banked curve."
+      },
+      "text": {
+        "it": "Con 5 o 6 avanza di 2 in più; con 1 va lungo in curva e resta fermo.",
+        "en": "On a 5 or 6 he moves 2 extra; on a 1 he runs wide and stays put."
+      },
+      "tags": [
+        "collaudatore",
+        "racing leathers",
+        "superbike",
+        "helmet"
+      ],
+      "power": {
+        "trigger": "ownRoll",
+        "effect": "rollTable",
+        "params": {
+          "table": {
+            "1": 0,
+            "5": 7,
+            "6": 8
+          }
+        }
+      },
+      "tier": "A"
+    },
+    {
+      "id": "sfoglina",
+      "name": {
+        "it": "La Sfoglina",
+        "en": "The Pasta Maker"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Tira la sfoglia così sottile che ci leggi il giornale attraverso.",
+        "en": "Rolls pasta so thin you can read the paper through it."
+      },
+      "text": {
+        "it": "Chi le passa sopra col dado resta un po' incollato alla sfoglia: 1 casella in meno.",
+        "en": "Anyone whose roll passes over her gets a bit stuck in the pasta: 1 space less."
+      },
+      "tags": [
+        "sfoglina",
+        "rolling pin",
+        "apron",
+        "pasta sheet"
+      ],
+      "power": {
+        "trigger": "passive",
+        "effect": "stickyPass",
+        "params": {
+          "lose": 1
+        }
+      },
+      "tier": "A"
+    },
+    {
+      "id": "oste",
+      "name": {
+        "it": "L'Oste",
+        "en": "The Innkeeper"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Il menù è a voce, il conto pure, e cambia ogni volta.",
+        "en": "The menu is spoken, so is the bill, and it changes every time."
+      },
+      "text": {
+        "it": "Chi col dado si ferma a 2 caselle o meno da lui salta un turno a bere.",
+        "en": "Whoever ends a roll 2 spaces or less from him skips a turn drinking."
+      },
+      "tags": [
+        "oste",
+        "innkeeper",
+        "moustache",
+        "wine flask"
+      ],
+      "power": {
+        "trigger": "landedOn",
+        "effect": "hostDrink",
+        "params": {
+          "range": 2
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "dj",
+      "name": {
+        "it": "Il DJ da Centro Sociale",
+        "en": "The Social-Centre DJ"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Suona solo vinili, solo dopo le due, solo per chi capisce.",
+        "en": "Plays only vinyl, only after 2 a.m., only for those who get it."
+      },
+      "text": {
+        "it": "Tira due dadi e sceglie quale usare; se escono uguali il disco si incanta: muove di 1.",
+        "en": "Rolls two dice and picks one; on a double the record skips and he moves just 1."
+      },
+      "tags": [
+        "dj",
+        "headphones",
+        "vinyl records",
+        "hoodie"
+      ],
+      "power": {
+        "trigger": "ownRoll",
+        "effect": "chooseDie",
+        "params": {
+          "dice": 2,
+          "doubleMoves": 1
+        }
+      },
+      "tier": "C"
+    },
+    {
+      "id": "vigilessa",
+      "name": {
+        "it": "La Vigilessa del Tram",
+        "en": "The Tram Traffic Warden"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Dirige il traffico intorno al cantiere con fischietto e rassegnazione zen.",
+        "en": "Directs traffic around the works with a whistle and zen resignation."
+      },
+      "text": {
+        "it": "Dopo il suo tiro multa chi è sulla sua casella o nelle 3 davanti: indietro di 4.",
+        "en": "After her roll she fines anyone on her space or the 3 ahead: back 4."
+      },
+      "tags": [
+        "vigilessa",
+        "traffic warden",
+        "whistle",
+        "white gloves"
+      ],
+      "power": {
+        "trigger": "ownMoveEnd",
+        "effect": "fine",
+        "params": {
+          "back": 4,
+          "ahead": 3
+        }
+      },
+      "tier": "C"
+    },
+    {
+      "id": "tifosa",
+      "name": {
+        "it": "L'Ultras di Basket City",
+        "en": "The Basket City Ultra"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Ha perso la voce a un derby del 2024 e non l'ha più cercata.",
+        "en": "Lost her voice at a 2024 derby and never went looking for it."
+      },
+      "text": {
+        "it": "Coro di sorpasso: se col dado supera almeno un corridore, avanza di 1 in più.",
+        "en": "Overtaking chant: if her roll passes at least one racer, she moves 1 extra."
+      },
+      "tags": [
+        "ultras",
+        "scarf",
+        "drum",
+        "basketball"
+      ],
+      "power": {
+        "trigger": "ownMoveEnd",
+        "effect": "bonusPerPassed",
+        "params": {
+          "per": 1,
+          "max": 1
+        }
+      },
+      "tier": "A"
+    },
+    {
+      "id": "restauratrice",
+      "name": {
+        "it": "L'Archistar dei Portici",
+        "en": "The Portico Starchitect"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Ha un progetto per mettere un portico anche sopra la tangenziale.",
+        "en": "Has a plan to put a portico over the ring road too."
+      },
+      "text": {
+        "it": "Si porta dietro un portico tutto suo: è sempre al riparo, come sotto un Portico.",
+        "en": "Carries a portico of her own: she is always sheltered, as if under a Portico."
+      },
+      "tags": [
+        "architect",
+        "round glasses",
+        "blueprints",
+        "arches"
+      ],
+      "power": {
+        "trigger": "passive",
+        "effect": "alwaysSheltered",
+        "params": {}
+      },
+      "tier": "B"
+    },
+    {
+      "id": "professoressa",
+      "name": {
+        "it": "Il Dottorando Eterno",
+        "en": "The Eternal PhD Student"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Al nono anno di dottorato. La tesi è «quasi pronta» dal 2019.",
+        "en": "Ninth year of his PhD. The thesis has been 'nearly done' since 2019."
+      },
+      "text": {
+        "it": "Se tira 1 chiede una proroga: tira di nuovo e somma i due dadi.",
+        "en": "On a 1 he asks for an extension: rolls again and adds both dice."
+      },
+      "tags": [
+        "phd student",
+        "messy hair",
+        "stack of books",
+        "coffee"
+      ],
+      "power": {
+        "trigger": "ownRoll",
+        "effect": "rerollAdd",
+        "params": {
+          "faces": [
+            1
+          ]
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "fuorisede",
+      "name": {
+        "it": "Il Fuorisede in Sessione",
+        "en": "The Out-of-Town Student"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Tre esami a giugno e un aperitivo stasera: indovina chi vince.",
+        "en": "Three exams in June and an aperitivo tonight: guess which one wins."
+      },
+      "text": {
+        "it": "Se è nella metà dietro, arriva il pacco da casa: tira due dadi e usa il migliore.",
+        "en": "In the back half of the standings a care package arrives: rolls two dice, uses the best."
+      },
+      "tags": [
+        "student",
+        "backpack",
+        "care package box",
+        "sneakers"
+      ],
+      "power": {
+        "trigger": "ownRoll",
+        "effect": "packageWhenBehind",
+        "params": {
+          "dice": 2,
+          "mode": "best"
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "hacker",
+      "name": {
+        "it": "Il Tecnico del Tecnopolo",
+        "en": "The Tecnopolo Technician"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Ha riparato il supercalcolatore: era staccata la spina.",
+        "en": "Fixed the supercomputer: it was unplugged."
+      },
+      "text": {
+        "it": "Se tira 1 hackera la classifica: si scambia di posto col primo in gara.",
+        "en": "On a 1 he hacks the standings: swaps places with the race leader."
+      },
+      "tags": [
+        "technician",
+        "laptop",
+        "cables",
+        "glasses"
+      ],
+      "power": {
+        "trigger": "ownRoll",
+        "effect": "swapLeader",
+        "params": {
+          "faces": [
+            1
+          ]
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "runner",
+      "name": {
+        "it": "La Runner di San Luca",
+        "en": "The San Luca Runner"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Fa i 666 archi tutte le mattine. Prima del caffè. Andata e ritorno.",
+        "en": "Runs the 666 arches every morning. Before coffee. Up and back down."
+      },
+      "text": {
+        "it": "In salita va a nozze: sul Portico di San Luca ogni suo tiro vale +2.",
+        "en": "Loves a climb: on the San Luca Portico every roll she makes gets +2."
+      },
+      "tags": [
+        "runner",
+        "sportswear",
+        "headband",
+        "smartwatch"
+      ],
+      "power": {
+        "trigger": "ownRoll",
+        "effect": "zoneBonus",
+        "params": {
+          "zones": [
+            "sanluca"
+          ],
+          "bonus": 2
+        }
+      },
+      "tier": "A"
+    },
+    {
+      "id": "influencer",
+      "name": {
+        "it": "L'Influencer dei Portici",
+        "en": "The Portico Influencer"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Ha fatto 40 storie su un tortellino. Il tortellino ora ha un agente.",
+        "en": "Posted 40 stories about one tortellino. The tortellino now has an agent."
+      },
+      "text": {
+        "it": "Ogni corridore che la supera col dado le lascia un like: lei avanza di 1.",
+        "en": "Every racer who passes her with a roll leaves a like: she moves 1 forward."
+      },
+      "tags": [
+        "influencer",
+        "selfie stick",
+        "ring light",
+        "trendy outfit"
+      ],
+      "power": {
+        "trigger": "passedBy",
+        "effect": "likeStep",
+        "params": {
+          "steps": 1
+        }
+      },
+      "tier": "A"
+    },
+    {
+      "id": "tranviere",
+      "name": {
+        "it": "Il Tranviere",
+        "en": "The Tram Driver"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Ha la patente del tram dal 2019. Il tram, lui, non l'ha ancora visto.",
+        "en": "Has had a tram licence since 2019. He has yet to see the tram."
+      },
+      "text": {
+        "it": "Ai Cantieri non si ferma mai: ci passa col suo tram e avanza di 1.",
+        "en": "Building Sites never stop him: he drives his tram through and moves 1 forward."
+      },
+      "tags": [
+        "tram driver",
+        "uniform cap",
+        "ticket punch",
+        "lever"
+      ],
+      "power": {
+        "trigger": "ownLanding",
+        "effect": "kindOverride",
+        "params": {
+          "kinds": [
+            "cantiere"
+          ],
+          "steps": 1
+        }
+      },
+      "tier": "C"
+    },
+    {
+      "id": "matricola",
+      "name": {
+        "it": "La Matricola",
+        "en": "The Fresher"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Prima settimana di università: tre chat di gruppo e zero ore di sonno.",
+        "en": "First week of uni: three group chats and zero hours of sleep."
+      },
+      "text": {
+        "it": "Carica a mille: il suo primo tiro della gara vale triplo.",
+        "en": "Full of beans: her first roll of the race counts triple."
+      },
+      "tags": [
+        "fresher",
+        "oversized hoodie",
+        "lanyard",
+        "energy"
+      ],
+      "power": {
+        "trigger": "ownRoll",
+        "effect": "firstRollMult",
+        "params": {
+          "mult": 3
+        }
+      },
+      "tier": "B"
+    },
+    {
+      "id": "startupper",
+      "name": {
+        "it": "Lo Startupper",
+        "en": "The Start-upper"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Ha un'app per trovare parcheggio. Non funziona, ma ha raccolto due milioni.",
+        "en": "Built an app to find parking. It doesn't work, but it raised two million."
+      },
+      "text": {
+        "it": "Fa pivot: dopo il tiro può ritirare il dado una volta, e tiene il nuovo.",
+        "en": "Pivots: after rolling he may reroll once, and must keep the new result."
+      },
+      "tags": [
+        "startupper",
+        "vest",
+        "pitch deck",
+        "scooter"
+      ],
+      "power": {
+        "trigger": "ownRoll",
+        "effect": "rerollChoice",
+        "params": {}
+      },
+      "tier": "B"
+    },
+    {
+      "id": "cantautore",
+      "name": {
+        "it": "Il Cantautore da Osteria",
+        "en": "The Tavern Songwriter"
+      },
+      "gender": "m",
+      "flavour": {
+        "it": "Conosce tre accordi e quaranta strofe sulla nebbia di novembre.",
+        "en": "Knows three chords and forty verses about November fog."
+      },
+      "text": {
+        "it": "Se tira 1, 2 o 3 attacca la canzone triste: tutti gli altri arretrano di 2.",
+        "en": "On a 1, 2 or 3 he starts the sad song: everyone else steps back 2."
+      },
+      "tags": [
+        "songwriter",
+        "acoustic guitar",
+        "scarf",
+        "beard"
+      ],
+      "power": {
+        "trigger": "ownMoveEnd",
+        "effect": "sadSong",
+        "params": {
+          "faces": [
+            1,
+            2,
+            3
+          ],
+          "back": 2
+        }
+      },
+      "tier": "C"
+    },
+    {
+      "id": "zdaura",
+      "name": {
+        "it": "La Zdaura",
+        "en": "The Zdaura"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Guarda la tua sfoglia per un secondo. Il secondo dice: no.",
+        "en": "Looks at your pasta for one second. The second says: no."
+      },
+      "text": {
+        "it": "Dopo ogni tiro grida «è pronto!»: chi è davanti entro 4 caselle torna due dietro di lei.",
+        "en": "After each roll she shouts 'lunch is ready!': anyone up to 4 ahead comes back to 2 behind her."
+      },
+      "tags": [
+        "zdaura",
+        "grandmother",
+        "apron",
+        "wooden spoon"
+      ],
+      "power": {
+        "trigger": "ownMoveEnd",
+        "effect": "callToTable",
+        "params": {
+          "faces": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "range": 4,
+          "behind": 2
+        }
+      },
+      "tier": "C"
+    },
+    {
+      "id": "cartomante",
+      "name": {
+        "it": "La Cartomante del Pratello",
+        "en": "The Pratello Fortune Teller"
+      },
+      "gender": "f",
+      "flavour": {
+        "it": "Legge il futuro nei fondi dello spritz. Prevede sempre: «un altro giro».",
+        "en": "Reads the future in spritz dregs. Always predicts: 'one more round'."
+      },
+      "text": {
+        "it": "Prima di tirare dice «pari» o «dispari»: se indovina, avanza di 1 in più.",
+        "en": "Before rolling she calls 'even' or 'odd': if she's right, she moves 1 extra."
+      },
+      "tags": [
+        "fortune teller",
+        "tarot cards",
+        "shawl",
+        "spritz glass"
+      ],
+      "power": {
+        "trigger": "beforeRoll",
+        "effect": "callParity",
+        "params": {
+          "bonus": 1
+        }
+      },
+      "tier": "B"
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "_doc": "16 zone di Bologna 2027 su griglia isometrica 4x4 piena (x colonna 0-3 da ovest a est, y riga 0-3 da nord a sud, h altezza del blocco in voxel). landmark: suggerimento in inglese per il modello 3D. adjacent e' simmetrico. numbers: gettoni-dado standard (ogni risorsa 7/36). controlVp: PV per chi controlla la zona (0 = non controllabile). special.effect: assembly | pilgrimage | tradeHub | transit | landmark | sevenIncome | community | motorValley | river | null. Linea del tram e zone escluse per numero di giocatori: config.tram.line, config.inactiveZones.",
+  "zones": [
+    {
+      "id": "borgopanigale",
+      "name": {
+        "it": "Borgo Panigale",
+        "en": "Borgo Panigale"
+      },
+      "resource": null,
+      "numbers": [],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": {
+        "effect": "motorValley",
+        "params": {
+          "extraMoves": 1,
+          "reach": 2
+        }
+      },
+      "text": {
+        "it": "Non produce. Chi la controlla prende 1 PV. Se hai un personaggio qui, hai 1 spostamento gratuito in più a ogni turno; un personaggio che parte da qui può arrivare in una zona a distanza 2.",
+        "en": "No production. Its controller scores 1 VP. With a character here you get 1 extra free move each turn; a character moving out of here may reach a zone 2 steps away."
+      },
+      "flavour": {
+        "it": "Dai cancelli della Scudati escono superbike rosse che fanno vibrare i vetri fino in via Emilia.",
+        "en": "Red superbikes roar out of the Scudati gates, rattling windows all along the Via Emilia."
+      },
+      "landmark": "Western industrial suburb: motorcycle factory gates with red superbikes roaring out, test track curve.",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "h": 1
+      },
+      "adjacent": [
+        "tecnopolo",
+        "barca"
+      ]
+    },
+    {
+      "id": "tecnopolo",
+      "name": {
+        "it": "Tecnopolo",
+        "en": "Tecnopolo"
+      },
+      "resource": "chip",
+      "numbers": [
+        5
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": null,
+      "text": {
+        "it": "Il supercalcolatore ronza sotto i portici al neon.",
+        "en": "The supercomputer hums under neon porticoes."
+      },
+      "layout": {
+        "x": 1,
+        "y": 0,
+        "h": 2
+      },
+      "adjacent": [
+        "borgopanigale",
+        "bolognina",
+        "pratello"
+      ],
+      "landmark": "Former tobacco factory turned data centre: brick sheds, server racks glowing cyan, cooling towers."
+    },
+    {
+      "id": "bolognina",
+      "name": {
+        "it": "Bolognina",
+        "en": "Bolognina"
+      },
+      "resource": "mattoni",
+      "numbers": [
+        8
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": null,
+      "text": {
+        "it": "Cantieri ovunque, gru e murales.",
+        "en": "Construction sites everywhere, cranes and murals."
+      },
+      "layout": {
+        "x": 2,
+        "y": 0,
+        "h": 1
+      },
+      "adjacent": [
+        "tecnopolo",
+        "pilastro",
+        "stazione"
+      ],
+      "landmark": "Cranes, scaffolding and colourful murals on old working-class blocks."
+    },
+    {
+      "id": "pilastro",
+      "name": {
+        "it": "Pilastro",
+        "en": "Pilastro"
+      },
+      "resource": null,
+      "numbers": [],
+      "capacity": 5,
+      "controlVp": 1,
+      "special": {
+        "effect": "community",
+        "params": {
+          "arrival": true,
+          "sevenIncome": {
+            "resource": "least",
+            "amount": 1
+          }
+        }
+      },
+      "text": {
+        "it": "Non produce. Capienza 5. Si può sempre reclutare qui. Chi la controlla prende 1 PV. Quando esce un 7, ogni giocatore presente qui prende 1 risorsa (quella che ha in quantità minore).",
+        "en": "No production. Capacity 5. You may always recruit here. Its controller scores 1 VP. When a 7 is rolled, every player present here gains 1 resource (the one they hold fewest of)."
+      },
+      "flavour": {
+        "it": "Il Virgolone è lungo settecento metri: ci si conosce tutti, almeno di vista, e al mercato rionale si trova di tutto.",
+        "en": "The \"Virgolone\" is seven hundred metres long: everybody knows everybody, and the local market has everything."
+      },
+      "landmark": "Long curved residential block (the \"Virgolone\"), community garden, market stalls and murals; friendly and lively.",
+      "layout": {
+        "x": 3,
+        "y": 0,
+        "h": 2
+      },
+      "adjacent": [
+        "bolognina",
+        "fiera"
+      ]
+    },
+    {
+      "id": "barca",
+      "name": {
+        "it": "La Barca",
+        "en": "La Barca"
+      },
+      "resource": "crediti",
+      "numbers": [
+        12
+      ],
+      "capacity": 4,
+      "controlVp": 2,
+      "special": {
+        "effect": "landmark",
+        "params": {
+          "stadium": true
+        }
+      },
+      "text": {
+        "it": "Lo Stadio: chi controlla la Barca ottiene 2 PV invece di 1. Capienza 4 (il Treno è lungo).",
+        "en": "The Stadium: whoever controls La Barca scores 2 VP instead of 1. Capacity 4 (the Train block is long)."
+      },
+      "flavour": {
+        "it": "Il Treno, mezzo chilometro di palazzo curvo, e lo Stadio con la torre di mattoni: nei giorni di partita i cori arrivano fino ai Colli e il traffico fino a Modena.",
+        "en": "The \"Train\", half a kilometre of curved block, and the Stadium with its brick tower: on match days the chants reach the Hills and the traffic reaches Modena."
+      },
+      "landmark": "Very long curved apartment block (\"the Train\") next to a football stadium with a tall brick tower and arcades; floodlights, scarves in fictional team colours.",
+      "layout": {
+        "x": 0,
+        "y": 1,
+        "h": 2
+      },
+      "adjacent": [
+        "borgopanigale",
+        "pratello",
+        "casalecchio"
+      ]
+    },
+    {
+      "id": "pratello",
+      "name": {
+        "it": "Via del Pratello",
+        "en": "Pratello Street"
+      },
+      "resource": "vinile",
+      "numbers": [
+        11
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": {
+        "effect": "sevenIncome",
+        "params": {
+          "resource": "vinile",
+          "amount": 1
+        }
+      },
+      "text": {
+        "it": "Osterie e concerti: quando esce un 7, ogni giocatore presente qui prende 1 Vinile.",
+        "en": "Taverns and gigs: when a 7 is rolled, every player present here gains 1 Vinyl."
+      },
+      "layout": {
+        "x": 1,
+        "y": 1,
+        "h": 1
+      },
+      "adjacent": [
+        "tecnopolo",
+        "barca",
+        "stazione",
+        "piazza"
+      ],
+      "landmark": "Narrow street of taverns with strings of lights and a small stage."
+    },
+    {
+      "id": "stazione",
+      "name": {
+        "it": "Stazione Centrale",
+        "en": "Central Station"
+      },
+      "resource": "chip",
+      "numbers": [
+        4
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": {
+        "effect": "transit",
+        "params": {
+          "arrival": true,
+          "moveAnywhere": true
+        }
+      },
+      "text": {
+        "it": "Arrivo: puoi sempre reclutare qui. Un personaggio che parte dalla Stazione puo' muoversi in qualsiasi zona.",
+        "en": "Arrival: you may always recruit here. A character moving out of the Station may go to any zone."
+      },
+      "layout": {
+        "x": 2,
+        "y": 1,
+        "h": 1
+      },
+      "adjacent": [
+        "bolognina",
+        "pratello",
+        "fiera",
+        "indipendenza"
+      ],
+      "landmark": "Central station: long canopy, high-speed train nose, departure board with neon glitches."
+    },
+    {
+      "id": "fiera",
+      "name": {
+        "it": "Fiera",
+        "en": "Fair District"
+      },
+      "resource": "crediti",
+      "numbers": [
+        4
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": {
+        "effect": "tradeHub",
+        "params": {
+          "rate": 2
+        }
+      },
+      "text": {
+        "it": "Se hai almeno un personaggio qui, scambi con la banca 2:1 qualsiasi risorsa.",
+        "en": "With at least one character here, you trade any resource with the bank 2:1."
+      },
+      "layout": {
+        "x": 3,
+        "y": 1,
+        "h": 1
+      },
+      "adjacent": [
+        "pilastro",
+        "stazione",
+        "universita"
+      ],
+      "landmark": "Trade-fair pavilions with big glass halls and banners."
+    },
+    {
+      "id": "casalecchio",
+      "name": {
+        "it": "Casalecchio di Reno",
+        "en": "Casalecchio di Reno"
+      },
+      "resource": "vinile",
+      "numbers": [
+        2
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": {
+        "effect": "river",
+        "params": {
+          "downstream": [
+            "barca",
+            "borgopanigale"
+          ]
+        }
+      },
+      "text": {
+        "it": "La corrente del Reno: un personaggio che parte da Casalecchio può scendere a La Barca o a Borgo Panigale senza consumare spostamenti.",
+        "en": "The Reno current: a character leaving Casalecchio may float down to La Barca or Borgo Panigale without using a move."
+      },
+      "flavour": {
+        "it": "La Chiusa, il lido sul Reno con gli asciugamani al sole e, dietro gli alberi, la UniPollo Arena che trema per il concerto di stasera.",
+        "en": "The old weir, the lido on the Reno with towels in the sun and, behind the trees, the UniPollo Arena shaking for tonight's concert."
+      },
+      "landmark": "River with a historic stone weir, a small beach with sunbathers and umbrellas, and a big modern indoor arena with a glowing roof.",
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "h": 1
+      },
+      "adjacent": [
+        "barca",
+        "piazza",
+        "sanluca"
+      ]
+    },
+    {
+      "id": "piazza",
+      "name": {
+        "it": "Piazza Maggiore",
+        "en": "Piazza Maggiore"
+      },
+      "resource": null,
+      "numbers": [],
+      "capacity": 8,
+      "controlVp": 0,
+      "special": {
+        "effect": "assembly",
+        "params": {
+          "arrival": true
+        }
+      },
+      "text": {
+        "it": "Non produce. Puoi sempre reclutare qui. La Difesa dei personaggi qui protegge Bologna dalla Gentrificazione.",
+        "en": "No production. You may always recruit here. The Defence of characters here protects Bologna from Gentrification."
+      },
+      "layout": {
+        "x": 1,
+        "y": 2,
+        "h": 1
+      },
+      "adjacent": [
+        "pratello",
+        "casalecchio",
+        "indipendenza",
+        "colli",
+        "quadrilatero"
+      ],
+      "landmark": "Piazza Maggiore: basilica facade, Neptune fountain, big open square."
+    },
+    {
+      "id": "indipendenza",
+      "name": {
+        "it": "Via Indipendenza",
+        "en": "Via Indipendenza"
+      },
+      "resource": "crediti",
+      "numbers": [
+        10
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": null,
+      "text": {
+        "it": "Lo struscio sotto i portici olografici.",
+        "en": "The evening stroll under holographic porticoes."
+      },
+      "layout": {
+        "x": 2,
+        "y": 2,
+        "h": 1
+      },
+      "adjacent": [
+        "stazione",
+        "piazza",
+        "universita",
+        "quadrilatero",
+        "duetorri"
+      ],
+      "landmark": "Straight porticoed avenue with holographic shop signs."
+    },
+    {
+      "id": "universita",
+      "name": {
+        "it": "Zona Universitaria",
+        "en": "University District"
+      },
+      "resource": "vinile",
+      "numbers": [
+        9
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": null,
+      "text": {
+        "it": "Aule, collettivi e serate in via Zamboni.",
+        "en": "Lecture halls, collectives and nights out."
+      },
+      "layout": {
+        "x": 3,
+        "y": 2,
+        "h": 1
+      },
+      "adjacent": [
+        "fiera",
+        "indipendenza",
+        "duetorri"
+      ],
+      "landmark": "University palazzi, bikes everywhere, posters on the porticoes."
+    },
+    {
+      "id": "sanluca",
+      "name": {
+        "it": "Portico di San Luca",
+        "en": "San Luca Portico"
+      },
+      "resource": null,
+      "numbers": [],
+      "capacity": 3,
+      "controlVp": 0,
+      "special": {
+        "effect": "pilgrimage"
+      },
+      "text": {
+        "it": "Non produce. Se hai un personaggio qui puoi fare il Pellegrinaggio: paga il costo e prendi 1 PV.",
+        "en": "No production. With a character here you may make the Pilgrimage: pay the cost, gain 1 VP."
+      },
+      "layout": {
+        "x": 0,
+        "y": 3,
+        "h": 3
+      },
+      "adjacent": [
+        "casalecchio",
+        "colli"
+      ],
+      "landmark": "Hilltop sanctuary at the end of a very long winding portico."
+    },
+    {
+      "id": "colli",
+      "name": {
+        "it": "Colli Bolognesi",
+        "en": "Bologna Hills"
+      },
+      "resource": "sfoglia",
+      "numbers": [
+        3
+      ],
+      "capacity": 3,
+      "controlVp": 2,
+      "special": {
+        "effect": "landmark"
+      },
+      "text": {
+        "it": "Panorama: chi controlla i Colli ottiene 2 PV invece di 1.",
+        "en": "Landmark: whoever controls the Hills scores 2 VP instead of 1."
+      },
+      "layout": {
+        "x": 1,
+        "y": 3,
+        "h": 2
+      },
+      "adjacent": [
+        "piazza",
+        "sanluca",
+        "quadrilatero"
+      ],
+      "landmark": "Green hills with villas and vineyards above the city."
+    },
+    {
+      "id": "quadrilatero",
+      "name": {
+        "it": "Quadrilatero",
+        "en": "Quadrilatero Market"
+      },
+      "resource": "sfoglia",
+      "numbers": [
+        6
+      ],
+      "capacity": 3,
+      "controlVp": 1,
+      "special": null,
+      "text": {
+        "it": "Il mercato storico: banchi di sfoglia sotto le insegne al neon.",
+        "en": "The old market: pasta stalls under neon signs."
+      },
+      "layout": {
+        "x": 2,
+        "y": 3,
+        "h": 1
+      },
+      "adjacent": [
+        "indipendenza",
+        "colli",
+        "duetorri",
+        "piazza"
+      ],
+      "landmark": "Old market alleys with pasta stalls and neon shop signs."
+    },
+    {
+      "id": "duetorri",
+      "name": {
+        "it": "Due Torri",
+        "en": "Two Towers"
+      },
+      "resource": "mattoni",
+      "numbers": [
+        11
+      ],
+      "capacity": 3,
+      "controlVp": 2,
+      "special": {
+        "effect": "landmark"
+      },
+      "text": {
+        "it": "Monumento: chi controlla le Due Torri ottiene 2 PV invece di 1.",
+        "en": "Landmark: whoever controls the Two Towers scores 2 VP instead of 1."
+      },
+      "layout": {
+        "x": 3,
+        "y": 3,
+        "h": 4
+      },
+      "adjacent": [
+        "universita",
+        "quadrilatero",
+        "indipendenza"
+      ],
+      "landmark": "The Two Towers, one leaning, tallest model on the board."
+    }
+  ]
+}

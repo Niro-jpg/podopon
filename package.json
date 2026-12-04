@@ -1,0 +1,19 @@
+{
+  "name": "podopon",
+  "version": "2.0.0",
+  "description": "PoDoPon: un sito di giochi da browser. Il primo gioco è GoBonBon, parole multigiocatore.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "build:dict": "node games/gobonbon/tools/build-dictionaries.js",
+    "art": "node site/tools/make-art.js",
+    "test": "node --test \"games/*/test/*.test.js\" \"platform/test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}

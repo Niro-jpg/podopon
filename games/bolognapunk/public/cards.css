@@ -1,0 +1,86 @@
+/* BolognaPunk: stile delle carte pixel (cardEl). Spigoli netti, bordi a blocchi 3D.
+   Font caricati dalla pagina: 'Pixelify Sans' (frasi), 'Press Start 2P' (etichette minuscole). */
+.bp-card {
+  --bp-k: #ff6b9a;
+  --bp-own: transparent;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  background: #2d2357;
+  color: #fff4d6;
+  border: 3px solid var(--bp-k);
+  border-radius: 0;
+  /* bordo a blocchi: luce in alto a sinistra, ombra dura in basso a destra */
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .18), inset -2px -2px 0 rgba(0, 0, 0, .3), 4px 4px 0 #120c2a;
+  font-family: 'Pixelify Sans', 'Trebuchet MS', sans-serif;
+  line-height: 1.2;
+  text-align: left;
+  overflow: hidden;
+}
+.bp-card *, .bp-card *::before, .bp-card *::after { box-sizing: border-box; border-radius: 0; }
+.bp-card svg { display: block; shape-rendering: crispEdges; image-rendering: pixelated; }
+.bp-k-racer { --bp-k: #ff6b9a; }
+.bp-k-event { --bp-k: #5ad1ff; }
+
+/* testata */
+.bp-head {
+  display: flex; align-items: center; gap: 6px; flex: none;
+  background: #1b1438; border-bottom: 3px solid var(--bp-k);
+  padding: 6px 8px; font-weight: 700; color: #fff4d6;
+}
+.bp-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bp-owner {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 3px; background: #120c2a; border: 3px solid var(--bp-own);
+}
+.bp-owner svg { width: 1.2em; height: 1.4em; }
+
+/* illustrazione */
+.bp-art { margin: 8px 8px 0; border: 3px solid #120c2a; background: #120c2a; aspect-ratio: 1 / 1; flex: none; overflow: hidden; box-shadow: 0 0 0 2px var(--bp-k); }
+.bp-art svg { width: 100%; height: 100%; }
+
+/* potere / testo evento */
+.bp-power {
+  margin: 10px 8px 0; padding: 8px 10px 10px; background: #3d3170; border: 3px solid #4a3d86; border-top-color: var(--bp-k);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .1);
+}
+.bp-power-label {
+  display: inline-block; margin: -16px 0 6px -6px; padding: 3px 6px; background: var(--bp-k); color: #1b1438;
+  font-family: 'Press Start 2P', monospace; font-size: 9px; line-height: 1; letter-spacing: .5px;
+}
+.bp-power-text { margin: 0; color: #fff4d6; font-weight: 400; }
+.bp-flavour {
+  margin: 10px 8px 0; padding: 6px 4px 0; font-style: italic; color: #cbbdf2; border-top: 2px dashed #4a3d86;
+}
+.bp-card > :last-child:not(.bp-art) { margin-bottom: 10px; }
+.bp-card > .bp-art:last-child { margin-bottom: 8px; }
+
+/* stati (chip) */
+.bp-status { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 8px 0; }
+.bp-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; background: #120c2a; border: 2px solid var(--bp-k); color: #fff4d6; font-size: 14px; line-height: 1.1; }
+.bp-chip-ico { display: inline-flex; }
+.bp-chip-ico svg { width: 16px; height: 16px; }
+
+/* taglie */
+.bp-sz-sm { width: 112px; font-size: 14px; box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .15), 3px 3px 0 #120c2a; border-width: 2px; }
+.bp-sz-sm .bp-head { padding: 3px 4px; border-bottom-width: 2px; min-height: 2.5em; line-height: 1.05; }
+.bp-sz-sm .bp-art { margin: 4px; border-width: 2px; box-shadow: none; }
+.bp-sz-sm .bp-owner { padding: 1px 2px; border-width: 2px; }
+.bp-sz-sm .bp-owner svg { width: 14px; height: 16px; }
+.bp-sz-sm .bp-status { margin: 0 4px 5px; }
+.bp-sz-sm .bp-chip { font-size: 12px; padding: 1px 3px; }
+
+.bp-sz-md { width: 240px; font-size: 16px; }
+.bp-sz-md .bp-name { font-size: 20px; }
+.bp-sz-md .bp-power-text { font-size: 16px; }
+
+.bp-sz-lg { width: 340px; max-width: 100%; font-size: 18px; }
+.bp-sz-lg .bp-name { font-size: 26px; }
+.bp-sz-lg .bp-power { padding: 10px 12px 12px; }
+.bp-sz-lg .bp-power-label { font-size: 11px; }
+.bp-sz-lg .bp-power-text { font-size: 20px; line-height: 1.25; }
+.bp-sz-lg .bp-flavour { font-size: 18px; }
+.bp-sz-lg .bp-chip { font-size: 16px; }
+.bp-sz-lg .bp-owner svg { width: 28px; height: 32px; }

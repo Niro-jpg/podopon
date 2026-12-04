@@ -1,0 +1,247 @@
+{
+  "_doc": "Costanti numeriche di BolognaPunk 2027. Tutti i costi sono mappe risorsa->quantita'. createGame(config) fa un merge profondo di questo file con gli override passati.",
+  "rulesVersion": 2,
+  "resources": [
+    "sfoglia",
+    "mattoni",
+    "chip",
+    "vinile",
+    "crediti"
+  ],
+  "minPlayers": 2,
+  "maxPlayers": 6,
+  "numPlayers": 3,
+  "board": "random",
+  "vpTarget": {
+    "2": 18,
+    "3": 17,
+    "4": 16,
+    "5": 15,
+    "6": 14
+  },
+  "countdownStart": {
+    "2": 30,
+    "3": 22,
+    "4": 18,
+    "5": 15,
+    "6": 13
+  },
+  "vpTargetMin": 8,
+  "startResources": {
+    "sfoglia": 1,
+    "mattoni": 1,
+    "chip": 1,
+    "vinile": 1,
+    "crediti": 1
+  },
+  "seatBonus": {
+    "2": [
+      {},
+      {
+        "crediti": 1,
+        "sfoglia": 1,
+        "vinile": 1,
+        "mattoni": 1
+      }
+    ],
+    "3": [
+      {},
+      {
+        "crediti": 1,
+        "sfoglia": 1,
+        "vinile": 1
+      },
+      {
+        "crediti": 1,
+        "sfoglia": 1,
+        "vinile": 1,
+        "mattoni": 1,
+        "chip": 1
+      }
+    ],
+    "4": [
+      {},
+      {},
+      {
+        "crediti": 1,
+        "sfoglia": 1
+      },
+      {
+        "crediti": 1,
+        "sfoglia": 1
+      }
+    ],
+    "5": [
+      {},
+      {
+        "crediti": 1
+      },
+      {
+        "crediti": 1,
+        "sfoglia": 1,
+        "vinile": 1,
+        "mattoni": 1
+      },
+      {
+        "crediti": 1,
+        "sfoglia": 1,
+        "vinile": 1,
+        "mattoni": 1,
+        "chip": 1
+      },
+      {
+        "crediti": 1,
+        "sfoglia": 1,
+        "vinile": 1,
+        "mattoni": 1,
+        "chip": 1
+      }
+    ],
+    "6": [
+      {},
+      {
+        "crediti": 1
+      },
+      {
+        "crediti": 1,
+        "sfoglia": 1
+      },
+      {
+        "crediti": 1,
+        "sfoglia": 1,
+        "vinile": 1
+      },
+      {
+        "crediti": 1,
+        "sfoglia": 1,
+        "vinile": 1,
+        "mattoni": 1
+      },
+      {
+        "crediti": 2,
+        "sfoglia": 1,
+        "vinile": 1,
+        "mattoni": 1
+      }
+    ]
+  },
+  "starterCharacters": 2,
+  "setupSecondPlacementIncome": 1,
+  "marketSize": 5,
+  "marketRotation": true,
+  "maxCharactersOnBoard": 6,
+  "minCharacters": 2,
+  "freeMovesPerTurn": 2,
+  "extraMoveCost": {
+    "crediti": 1
+  },
+  "discardThreshold": 7,
+  "handLimit": 4,
+  "cardsPlayablePerTurn": 1,
+  "cardCost": {
+    "sfoglia": 1,
+    "chip": 1,
+    "vinile": 1
+  },
+  "pilgrimageCost": {
+    "mattoni": 1,
+    "chip": 1,
+    "crediti": 1
+  },
+  "pilgrimagePerTurn": 1,
+  "refreshMarketCost": {
+    "crediti": 1
+  },
+  "bankRate": 3,
+  "controlMinForza": 2,
+  "controlProdBonus": 1,
+  "blockerStart": "piazza",
+  "threatThreshold": 5,
+  "threatPerRound": 1,
+  "threatBase": 0,
+  "threatPerPlayer": 1,
+  "threatGrowth": 1,
+  "threatMaxBase": 1,
+  "threatMaxPerPlayer": 2,
+  "defenderVp": 1,
+  "eviction": "mostFamous",
+  "evictionProtected": 3,
+  "maxRounds": 40,
+  "maxActionsPerTurn": 40,
+  "logMax": 60,
+  "timers": {
+    "setupSeconds": 30,
+    "turnSeconds": 75,
+    "pendingSeconds": 20,
+    "timeoutsBeforeBot": 2,
+    "botActionDelayMs": 700
+  },
+  "factionsDefault": [
+    "goliardi",
+    "ucs",
+    "umarell",
+    "collina",
+    "mattarello",
+    "ruote"
+  ],
+  "capacityBonus": 0,
+  "piazzaCapacityBonus": 0,
+  "extraCharacterCopies": 0,
+  "extraActionCopies": 0,
+  "tram": {
+    "line": [
+      "borgopanigale",
+      "barca",
+      "pratello",
+      "piazza",
+      "indipendenza",
+      "stazione",
+      "fiera",
+      "pilastro"
+    ],
+    "progressPerRound": 1,
+    "target": {
+      "2": 14,
+      "3": 11,
+      "4": 9,
+      "5": 8,
+      "6": 7
+    }
+  },
+  "byPlayers": {
+    "5": {
+      "maxCharactersOnBoard": 5,
+      "capacityBonus": 1,
+      "piazzaCapacityBonus": 2,
+      "marketSize": 6,
+      "extraCharacterCopies": 1,
+      "extraActionCopies": 1,
+      "timers": {
+        "turnSeconds": 60,
+        "pendingSeconds": 15
+      }
+    },
+    "6": {
+      "maxCharactersOnBoard": 5,
+      "capacityBonus": 1,
+      "piazzaCapacityBonus": 4,
+      "marketSize": 6,
+      "extraCharacterCopies": 1,
+      "extraActionCopies": 1,
+      "timers": {
+        "turnSeconds": 55,
+        "pendingSeconds": 15
+      }
+    }
+  },
+  "inactiveZones": {
+    "2": [
+      "pilastro",
+      "borgopanigale"
+    ],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": []
+  }
+}

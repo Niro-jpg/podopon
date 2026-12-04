@@ -1,0 +1,23 @@
+{
+  "id": "geogogo",
+  "title": "GeoGoGo",
+  "status": "live",
+  "order": 2,
+  "cover": "/assets/cover-geogogo.svg",
+  "accent": "#5ad1ff",
+  "players": "1-12",
+  "tags": ["geo", "multiplayer", "solo"],
+  "tagline": {
+    "en": "Name the flag, find the country, beat the clock!",
+    "it": "Indovina la bandiera, trova il paese, batti il tempo!"
+  },
+  "description": {
+    "en": "Guess countries from their flag or their shape, or click them on the world map: everyone plays at the same time and the faster you answer, the more points you get. Play alone against the clock or send a link to up to 11 friends.",
+    "it": "Indovina i paesi dalla bandiera o dalla forma, oppure cliccali sulla mappa del mondo: giocano tutti insieme e più sei veloce, più punti fai. Gioca da solo contro il tempo o manda un link fino a 11 amici."
+  },
+  "features": {
+    "en": ["Flags, shapes and map clicking", "Faster answers score more", "Solo or up to 12 players", "English and Italian names", "Pick a world region"],
+    "it": ["Bandiere, forme e click sulla mappa", "Più sei veloce, più punti fai", "Da solo o fino a 12 giocatori", "Nomi in inglese e italiano", "Scegli la zona del mondo"]
+  },
+  "server": "server/index.js"
+}

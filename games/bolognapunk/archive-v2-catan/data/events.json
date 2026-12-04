@@ -1,0 +1,470 @@
+{
+  "_doc": "Mazzo Eventi. Si pesca 1 evento ogni volta che esce un 7, dopo lo spostamento del Cantiere del Tram. Gli eventi si risolvono automaticamente, senza scelte.",
+  "events": [
+    {
+      "id": "notte_bianca",
+      "name": {
+        "it": "Notte Bianca",
+        "en": "White Night"
+      },
+      "text": {
+        "it": "Via del Pratello, Zona Universitaria e Casalecchio producono come se fosse uscito il loro numero.",
+        "en": "Pratello, University District and Casalecchio produce as if their number was rolled."
+      },
+      "copies": 1,
+      "effect": "produceZones",
+      "params": {
+        "zones": [
+          "pratello",
+          "universita",
+          "casalecchio"
+        ]
+      },
+      "flavour": {
+        "it": "Nessuno dorme, tutti producono, qualcuno si perde.",
+        "en": "Nobody sleeps, everybody produces, somebody gets lost."
+      }
+    },
+    {
+      "id": "mercato_terra",
+      "name": {
+        "it": "Mercato della Terra",
+        "en": "Farmers' Market"
+      },
+      "text": {
+        "it": "Quadrilatero e Colli producono.",
+        "en": "Quadrilatero and the Hills produce."
+      },
+      "copies": 1,
+      "effect": "produceZones",
+      "params": {
+        "zones": [
+          "quadrilatero",
+          "colli"
+        ]
+      },
+      "flavour": {
+        "it": "Pomodori a chilometro zero, prezzi a chilometro dieci.",
+        "en": "Zero-mile tomatoes, ten-mile prices."
+      }
+    },
+    {
+      "id": "salone_innovazione",
+      "name": {
+        "it": "Salone dell'Innovazione",
+        "en": "Innovation Expo"
+      },
+      "text": {
+        "it": "Tecnopolo, Stazione e Fiera producono.",
+        "en": "Tecnopolo, Station and Fair produce."
+      },
+      "copies": 1,
+      "effect": "produceZones",
+      "params": {
+        "zones": [
+          "tecnopolo",
+          "stazione",
+          "fiera"
+        ]
+      },
+      "flavour": {
+        "it": "Tre giorni di startup che reinventano la bicicletta.",
+        "en": "Three days of startups reinventing the bicycle."
+      }
+    },
+    {
+      "id": "cantieri_aperti",
+      "name": {
+        "it": "Cantieri Aperti",
+        "en": "Open Building Sites"
+      },
+      "text": {
+        "it": "Bolognina e Due Torri producono.",
+        "en": "Bolognina and Two Towers produce."
+      },
+      "copies": 1,
+      "effect": "produceZones",
+      "params": {
+        "zones": [
+          "bolognina",
+          "duetorri"
+        ]
+      },
+      "flavour": {
+        "it": "Visite guidate ai cantieri: gli umarell vendono i biglietti.",
+        "en": "Guided tours of the building sites: umarells sell the tickets."
+      }
+    },
+    {
+      "id": "affitti_brevi",
+      "name": {
+        "it": "Ondata di Affitti Brevi",
+        "en": "Short-let Surge"
+      },
+      "text": {
+        "it": "La Gentrificazione avanza di 2 caselle.",
+        "en": "Gentrification advances 2 spaces."
+      },
+      "copies": 2,
+      "effect": "threatAdvance",
+      "params": {
+        "amount": 2
+      },
+      "flavour": {
+        "it": "Ogni cantina ora è un «loft di design».",
+        "en": "Every cellar is now a \"design loft\"."
+      }
+    },
+    {
+      "id": "comitato",
+      "name": {
+        "it": "Comitato di Quartiere",
+        "en": "Residents' Committee"
+      },
+      "text": {
+        "it": "La Gentrificazione arretra di 1 casella.",
+        "en": "Gentrification moves back 1 space."
+      },
+      "copies": 1,
+      "effect": "threatRetreat",
+      "params": {
+        "amount": 1
+      },
+      "flavour": {
+        "it": "Ordine del giorno: punto 1, il punto 1.",
+        "en": "Agenda: item 1, item 1."
+      }
+    },
+    {
+      "id": "concerto_piazza",
+      "name": {
+        "it": "Concerto in Piazza",
+        "en": "Concert in the Square"
+      },
+      "text": {
+        "it": "Chi ha da solo la Difesa più alta in Piazza Maggiore prende 1 PV.",
+        "en": "Whoever alone has the highest Defence in Piazza Maggiore gains 1 VP."
+      },
+      "copies": 1,
+      "effect": "piazzaVp",
+      "params": {
+        "amount": 1
+      },
+      "flavour": {
+        "it": "Il palco è montato dal 2019, tanto vale usarlo.",
+        "en": "The stage has been up since 2019; might as well use it."
+      }
+    },
+    {
+      "id": "welfare",
+      "name": {
+        "it": "Welfare di Quartiere",
+        "en": "Neighbourhood Welfare"
+      },
+      "text": {
+        "it": "I giocatori con meno PV prendono 2 risorse (quelle che hanno in quantità minore).",
+        "en": "The players with the fewest VP gain 2 resources (the ones they hold fewest of)."
+      },
+      "copies": 2,
+      "effect": "catchUp",
+      "params": {
+        "amount": 2
+      },
+      "flavour": {
+        "it": "Il quartiere non lascia indietro nessuno. Neanche chi lo vorrebbe.",
+        "en": "The district leaves nobody behind. Not even those who would like to be."
+      }
+    },
+    {
+      "id": "blackout",
+      "name": {
+        "it": "Black-out al Tecnopolo",
+        "en": "Tecnopolo Blackout"
+      },
+      "text": {
+        "it": "Ogni giocatore perde metà dei suoi Chip (arrotondando per difetto).",
+        "en": "Every player loses half their Chips (rounded down)."
+      },
+      "copies": 1,
+      "effect": "loseHalf",
+      "params": {
+        "resource": "chip"
+      },
+      "flavour": {
+        "it": "Qualcuno ha attaccato il bollitore al supercalcolatore.",
+        "en": "Someone plugged the kettle into the supercomputer."
+      }
+    },
+    {
+      "id": "sciopero",
+      "name": {
+        "it": "Sciopero dei Trasporti",
+        "en": "Transport Strike"
+      },
+      "text": {
+        "it": "Fino alla fine del round, tutti hanno 1 spostamento gratuito in meno.",
+        "en": "Until the end of the round everyone has 1 fewer free move."
+      },
+      "copies": 1,
+      "effect": "movesModifier",
+      "params": {
+        "delta": -1
+      },
+      "flavour": {
+        "it": "Venerdì, ovviamente.",
+        "en": "On a Friday, obviously."
+      }
+    },
+    {
+      "id": "t_day",
+      "name": {
+        "it": "T-Day",
+        "en": "T-Day"
+      },
+      "text": {
+        "it": "Fino alla fine del round, tutti hanno 1 spostamento gratuito in più.",
+        "en": "Until the end of the round everyone has 1 extra free move."
+      },
+      "copies": 1,
+      "effect": "movesModifier",
+      "params": {
+        "delta": 1
+      },
+      "flavour": {
+        "it": "Le auto spariscono, i monopattini si moltiplicano.",
+        "en": "Cars vanish, scooters multiply."
+      }
+    },
+    {
+      "id": "nebbia",
+      "name": {
+        "it": "Nebbia in Pianura",
+        "en": "Po Valley Fog"
+      },
+      "text": {
+        "it": "Il mercato dei personaggi viene scartato e riempito di nuovo.",
+        "en": "The character market is discarded and refilled."
+      },
+      "copies": 1,
+      "effect": "refreshMarket",
+      "params": {},
+      "flavour": {
+        "it": "Non si vede il mercato. Non si vede nemmeno Bologna.",
+        "en": "You cannot see the market. You cannot see Bologna either."
+      }
+    },
+    {
+      "id": "sagra",
+      "name": {
+        "it": "Sagra del Tortellino",
+        "en": "Tortellino Festival"
+      },
+      "text": {
+        "it": "Ogni giocatore prende 1 Sfoglia.",
+        "en": "Every player gains 1 Pasta."
+      },
+      "copies": 1,
+      "effect": "allGain",
+      "params": {
+        "resource": "sfoglia",
+        "amount": 1
+      },
+      "flavour": {
+        "it": "Dieci euro di tortellini, quaranta minuti di coda.",
+        "en": "Ten euros of tortellini, forty minutes of queue."
+      }
+    },
+    {
+      "id": "vigili",
+      "name": {
+        "it": "Controllo dei Vigili",
+        "en": "Warden Patrol"
+      },
+      "text": {
+        "it": "Il Cantiere del Tram torna in Piazza Maggiore.",
+        "en": "The Tram Works return to Piazza Maggiore."
+      },
+      "copies": 1,
+      "effect": "resetBlocker",
+      "params": {
+        "zone": "piazza"
+      },
+      "flavour": {
+        "it": "Multe per tutti, anche per il cantiere.",
+        "en": "Fines for everyone, the works included."
+      }
+    },
+    {
+      "id": "tram_forse",
+      "name": {
+        "it": "Il Tram Arriva (Forse)",
+        "en": "The Tram Is Coming (Maybe)"
+      },
+      "flavour": {
+        "it": "Il cartello dice «fine lavori: primavera». Non dice di che anno.",
+        "en": "The sign says \"works end: spring\". It does not say which year."
+      },
+      "text": {
+        "it": "I lavori del tram avanzano di 2.",
+        "en": "Tram works progress by 2."
+      },
+      "copies": 2,
+      "effect": "tramProgress",
+      "params": {
+        "amount": 2
+      }
+    },
+    {
+      "id": "reperto",
+      "name": {
+        "it": "Ritrovamento Archeologico",
+        "en": "Archaeological Find"
+      },
+      "flavour": {
+        "it": "Sotto il binario, un'altra strada romana. Arriva la Soprintendenza.",
+        "en": "Under the track, yet another Roman road. Enter the heritage office."
+      },
+      "text": {
+        "it": "I lavori del tram arretrano di 3 (minimo 0, non vale se il tram è già inaugurato).",
+        "en": "Tram works go back by 3 (minimum 0; no effect once the tram is open)."
+      },
+      "copies": 1,
+      "effect": "tramProgress",
+      "params": {
+        "amount": -3
+      }
+    },
+    {
+      "id": "nuovo_lotto",
+      "name": {
+        "it": "Nuovo Lotto di Lavori",
+        "en": "New Works Lot"
+      },
+      "flavour": {
+        "it": "Il cantiere si sposta di cento metri. Gli umarell lo seguono in processione.",
+        "en": "The works move a hundred metres. The umarells follow in procession."
+      },
+      "text": {
+        "it": "Il Cantiere del Tram si sposta nella zona successiva della linea del tram che produce (dopo l'ultima torna alla prima).",
+        "en": "The Tram Works move to the next producing zone along the tram line (after the last it returns to the first)."
+      },
+      "copies": 1,
+      "effect": "blockerAlongLine",
+      "params": {}
+    },
+    {
+      "id": "motor_valley",
+      "name": {
+        "it": "Motor Valley in Festa",
+        "en": "Motor Valley Festival"
+      },
+      "flavour": {
+        "it": "Sfilata di superbike in via Emilia: tutti al bordo strada col panino.",
+        "en": "Superbike parade along the Via Emilia: everyone on the kerb with a sandwich."
+      },
+      "text": {
+        "it": "Ogni giocatore con un personaggio a Borgo Panigale prende 2 Chip.",
+        "en": "Every player with a character in Borgo Panigale gains 2 Chips."
+      },
+      "copies": 1,
+      "effect": "presenceGain",
+      "params": {
+        "zone": "borgopanigale",
+        "resource": "chip",
+        "amount": 2
+      }
+    },
+    {
+      "id": "festa_pilastro",
+      "name": {
+        "it": "Festa di Quartiere al Pilastro",
+        "en": "Pilastro Block Party"
+      },
+      "flavour": {
+        "it": "Tavolate lunghe quanto il Virgolone, musica da ogni balcone.",
+        "en": "Tables as long as the Virgolone, music from every balcony."
+      },
+      "text": {
+        "it": "Ogni giocatore con un personaggio al Pilastro prende 2 risorse (quelle che ha in quantità minore).",
+        "en": "Every player with a character in Pilastro gains 2 resources (the ones they hold fewest of)."
+      },
+      "copies": 1,
+      "effect": "presenceGain",
+      "params": {
+        "zone": "pilastro",
+        "resource": "least",
+        "amount": 2
+      }
+    },
+    {
+      "id": "derby",
+      "name": {
+        "it": "Il Derby",
+        "en": "The Derby"
+      },
+      "flavour": {
+        "it": "Rossoblù Felsinei contro Biancoverdi del Navile: la città si ferma, il Treno trema.",
+        "en": "Felsina Red-Blues versus Navile White-Greens: the city stops, the Train shakes."
+      },
+      "text": {
+        "it": "Chi ha da solo più Forza alla Barca prende 1 PV; ogni altro giocatore presente lì prende 1 Crediti.",
+        "en": "Whoever alone has the most Strength in La Barca gains 1 VP; every other player present there gains 1 Credit."
+      },
+      "copies": 1,
+      "effect": "zoneShowdown",
+      "params": {
+        "zone": "barca",
+        "vp": 1,
+        "consolation": {
+          "resource": "crediti",
+          "amount": 1
+        }
+      }
+    },
+    {
+      "id": "sold_out",
+      "name": {
+        "it": "Sold-Out alla UniPollo Arena",
+        "en": "Sold Out at the UniPollo Arena"
+      },
+      "flavour": {
+        "it": "Stasera suonano i Tortellini Elettrici: biglietti finiti in quattro minuti.",
+        "en": "Tonight the Electric Tortellini play: tickets gone in four minutes."
+      },
+      "text": {
+        "it": "Chi ha da solo più Forza a Casalecchio prende 1 PV; ogni altro giocatore presente lì prende 1 Vinile.",
+        "en": "Whoever alone has the most Strength in Casalecchio gains 1 VP; every other player present there gains 1 Vinyl."
+      },
+      "copies": 1,
+      "effect": "zoneShowdown",
+      "params": {
+        "zone": "casalecchio",
+        "vp": 1,
+        "consolation": {
+          "resource": "vinile",
+          "amount": 1
+        }
+      }
+    },
+    {
+      "id": "asse_attrezzato",
+      "name": {
+        "it": "Ingorgo sull'Asse Attrezzato",
+        "en": "Gridlock on the Expressway"
+      },
+      "flavour": {
+        "it": "Concerto all'Arena, partita allo Stadio e cantiere del tram: tutti fermi, tutti a clacsonare.",
+        "en": "Arena concert, stadium match and tram works: everyone stuck, everyone honking."
+      },
+      "text": {
+        "it": "Fino alla fine del round, tutti hanno 1 spostamento gratuito in meno.",
+        "en": "Until the end of the round everyone has 1 fewer free move."
+      },
+      "copies": 1,
+      "effect": "movesModifier",
+      "params": {
+        "delta": -1
+      }
+    }
+  ]
+}

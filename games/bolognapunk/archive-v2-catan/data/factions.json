@@ -1,0 +1,265 @@
+{
+  "_doc": "Associazioni (fazioni). Una per giocatore, scelta in lobby, niente doppioni. power: {effect, params} dal vocabolario chiuso delle fazioni (RULES.md, par. 11). startBonus: risorse extra iniziali. emblem: descrizione per l'artista (pixel-art 16x16). colour: colore principale delle pedine. Le affinita' (personaggi che costano 1 risorsa in meno alla fazione) sono indicate sui personaggi (characters.json, campo affinity).",
+  "factions": [
+    {
+      "id": "goliardi",
+      "name": {
+        "it": "I Goliardi",
+        "en": "The Goliards"
+      },
+      "motto": {
+        "it": "Gaudeamus igitur… e il conto lo paga la matricola.",
+        "en": "Gaudeamus igitur… and the freshman pays the bill."
+      },
+      "colour": "#8B1E3F",
+      "emblem": {
+        "it": "Feluca a punta con piuma gialla incrociata con un boccale schiumante, su mantello bordeaux.",
+        "en": "Pointed feluca hat with a yellow feather crossed with a foaming tankard, on a burgundy cape."
+      },
+      "power": {
+        "effect": "cardCost",
+        "params": {
+          "cost": {
+            "vinile": 1
+          }
+        }
+      },
+      "powerText": {
+        "it": "Goliardata: le Dritte ti costano solo 1 Vinile. Inizi con 1 Dritta in mano.",
+        "en": "Prank: Tip cards cost you only 1 Vinyl. You start with 1 Tip card in hand."
+      },
+      "startBonus": {},
+      "startCards": 1,
+      "startBonusByPlayers": {
+        "2": {
+          "crediti": 1,
+          "sfoglia": 1
+        },
+        "3": {
+          "crediti": 1,
+          "sfoglia": 1
+        },
+        "4": {},
+        "5": {},
+        "6": {}
+      }
+    },
+    {
+      "id": "ucs",
+      "name": {
+        "it": "UCS – Unione Centri Sociali",
+        "en": "UCS – Union of Social Centres"
+      },
+      "motto": {
+        "it": "Ogni piazza è nostra, e il martedì c'è assemblea.",
+        "en": "Every square is ours, and Tuesday is assembly night."
+      },
+      "colour": "#D7263D",
+      "emblem": {
+        "it": "Pugno che stringe un disco in vinile, schizzi di vernice spray e una stella a cinque punte stilizzata come un ingranaggio.",
+        "en": "A fist gripping a vinyl record, spray-paint splatters and a cog-shaped star."
+      },
+      "power": {
+        "effect": "waveDefense",
+        "params": {
+          "amount": 2
+        },
+        "paramsByPlayers": {
+          "2": {
+            "amount": 1
+          }
+        }
+      },
+      "powerText": {
+        "it": "Assemblea permanente: in ogni Ondata, se hai almeno un personaggio in Piazza Maggiore, la tua Difesa è +2 (+1 in 2 giocatori).",
+        "en": "Permanent assembly: in every Wave, if you have at least one character in Piazza Maggiore, your Defence is +2 (+1 with 2 players)."
+      },
+      "startBonus": {},
+      "startCards": 0,
+      "startBonusByPlayers": {
+        "2": {},
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {}
+      }
+    },
+    {
+      "id": "umarell",
+      "name": {
+        "it": "Comitato Umarell Vigilanza Cantieri",
+        "en": "Umarell Building-Site Watch Committee"
+      },
+      "motto": {
+        "it": "Lì ci andava una putrella più grossa.",
+        "en": "That beam should have been thicker."
+      },
+      "colour": "#C9A227",
+      "emblem": {
+        "it": "Coppola e mani intrecciate dietro la schiena davanti a una transenna a strisce gialle e nere.",
+        "en": "Flat cap and hands clasped behind the back in front of a yellow-and-black barrier."
+      },
+      "power": {
+        "effect": "ignoreBlockerAll",
+        "params": {}
+      },
+      "powerText": {
+        "it": "Supervisione: i tuoi personaggi producono normalmente anche nella zona del Cantiere del Tram.",
+        "en": "Supervision: your characters produce normally even in the Tram Works zone."
+      },
+      "startBonus": {},
+      "startCards": 0,
+      "startBonusByPlayers": {
+        "2": {
+          "crediti": 1
+        },
+        "3": {},
+        "4": {},
+        "5": {
+          "crediti": 1
+        },
+        "6": {}
+      }
+    },
+    {
+      "id": "collina",
+      "name": {
+        "it": "Circolo della Collina",
+        "en": "The Hill Club"
+      },
+      "motto": {
+        "it": "Scendiamo in centro solo per l'aperitivo.",
+        "en": "We only come down into town for aperitivo."
+      },
+      "colour": "#1D4E89",
+      "emblem": {
+        "it": "Stemma blu navy con un colle stilizzato, una barca a vela e un maglioncino annodato sulle spalle.",
+        "en": "Navy crest with a stylised hill, a sailing boat and a sweater knotted over the shoulders."
+      },
+      "power": {
+        "effect": "tradeRate",
+        "params": {
+          "resource": "crediti",
+          "rate": 2,
+          "perTurn": 1
+        }
+      },
+      "powerText": {
+        "it": "Conto di famiglia: una volta per turno scambi 2 Crediti con 1 risorsa qualsiasi della banca.",
+        "en": "Family account: once per turn you trade 2 Credits for 1 resource of your choice."
+      },
+      "startBonus": {},
+      "startCards": 0,
+      "startBonusByPlayers": {
+        "2": {
+          "crediti": 1,
+          "sfoglia": 1
+        },
+        "3": {
+          "crediti": 1,
+          "sfoglia": 1,
+          "vinile": 1
+        },
+        "4": {
+          "crediti": 1,
+          "sfoglia": 1,
+          "vinile": 1
+        },
+        "5": {},
+        "6": {}
+      }
+    },
+    {
+      "id": "mattarello",
+      "name": {
+        "it": "Confraternita del Mattarello",
+        "en": "Brotherhood of the Rolling Pin"
+      },
+      "motto": {
+        "it": "La sfoglia si tira a mano, il resto si tira avanti.",
+        "en": "Pasta is rolled by hand; everything else, we just roll with."
+      },
+      "colour": "#E9B824",
+      "emblem": {
+        "it": "Mattarello incrociato con una forchetta sopra un tortellino dorato, su tovaglia a quadri.",
+        "en": "Rolling pin crossed with a fork over a golden tortellino, on a checked tablecloth."
+      },
+      "power": {
+        "effect": "ownRollBonus",
+        "params": {
+          "resource": "sfoglia",
+          "amount": 1
+        }
+      },
+      "powerText": {
+        "it": "Ripieno: se il tiro di dadi del tuo turno ti fa produrre almeno una risorsa, prendi anche 1 Sfoglia.",
+        "en": "Filling: if your own turn's roll makes you produce anything, also gain 1 Pasta."
+      },
+      "startBonus": {},
+      "startCards": 0,
+      "startBonusByPlayers": {
+        "2": {},
+        "3": {
+          "crediti": 1,
+          "sfoglia": 1
+        },
+        "4": {
+          "crediti": 1,
+          "sfoglia": 1,
+          "vinile": 1
+        },
+        "5": {
+          "crediti": 1,
+          "sfoglia": 1,
+          "vinile": 1
+        },
+        "6": {
+          "crediti": 1,
+          "sfoglia": 1,
+          "vinile": 1,
+          "mattoni": 1
+        }
+      }
+    },
+    {
+      "id": "ruote",
+      "name": {
+        "it": "Collettivo Ruote Libere",
+        "en": "Free Wheels Collective"
+      },
+      "motto": {
+        "it": "Consegniamo tutto, tranne la speranza.",
+        "en": "We deliver everything except hope."
+      },
+      "colour": "#2A9D8F",
+      "emblem": {
+        "it": "Ruota di bicicletta attraversata da un fulmine, con uno zaino cubico al centro.",
+        "en": "A bicycle wheel struck by lightning, with a cube delivery backpack in the middle."
+      },
+      "power": {
+        "effect": "moveIncome",
+        "params": {
+          "amount": 1,
+          "perTurn": 1,
+          "requireOpponent": true,
+          "requireNewZone": true
+        }
+      },
+      "powerText": {
+        "it": "Consegna express: la prima volta in ogni turno che sposti un personaggio (azione Sposta) in una zona che produce, dove c'è almeno un personaggio avversario (il cliente) e nessun altro tuo personaggio, prendi 1 risorsa di quella zona.",
+        "en": "Express delivery: the first time each turn you move a character (Move action) into a producing zone that holds at least one opponent character (the customer) and none of your other characters, gain 1 resource of that zone."
+      },
+      "startBonus": {},
+      "startCards": 0,
+      "startBonusByPlayers": {
+        "2": {
+          "crediti": 1
+        },
+        "3": {},
+        "4": {},
+        "5": {},
+        "6": {}
+      }
+    }
+  ]
+}
